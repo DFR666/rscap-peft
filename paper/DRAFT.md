@@ -470,6 +470,9 @@ This research did not receive any specific grant from funding agencies in the pu
 ### Authors' contributions
 F.D. conceived the study, designed and conducted the experiments, analyzed the results, and wrote the manuscript.
 
+### Use of AI-assisted technologies
+During the preparation of this work the author used an AI assistant solely for language polishing and copy-editing of the manuscript. The author reviewed and edited all content and takes full responsibility for the content of the publication.
+
 ### Acknowledgements
 The author thanks the developers of the BLIP, PEFT, transformers and pycocoevalcap libraries.
 
