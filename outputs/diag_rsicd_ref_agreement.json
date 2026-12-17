@@ -1,0 +1,17 @@
+{
+  "train": {
+    "n": 1500,
+    "loo_cider": 7.4247,
+    "pair_jaccard": 0.9197
+  },
+  "val": {
+    "n": 1094,
+    "loo_cider": 4.6333,
+    "pair_jaccard": 0.827
+  },
+  "test": {
+    "n": 1093,
+    "loo_cider": 3.4884,
+    "pair_jaccard": 0.8156
+  }
+}

@@ -1,0 +1,227 @@
+% Auto-generated from TABLES.md by scripts/md2tex_tables.py
+% Requires: \usepackage{booktabs}
+
+\begin{table}[t]
+\centering
+\caption{Dataset statistics (official splits)}
+\label{tab:t1}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Dataset & Train & Val & Test & Refs/img & Mean ref length (words) & Vocab \\
+\midrule
+UCM & 1680 & 210 & 210 & 5 & 11.60 & 331 \\
+SYDNEY & 497 & 58 & 58 & 5 & 13.20 & 227 \\
+RSICD & 8734 & 1094 & 1093 & 5 & 11.54 & 3325 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Main results (test set, 3 seeds mean $\pm$ sd)}
+\label{tab:t2}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Dataset & Method & \#Trainable & BLEU-4 & ROUGE-L & CIDEr \\
+\midrule
+UCM & zero-shot & 0 & 0.0311  $\pm$  0.0000 & 0.1907  $\pm$  0.0000 & 0.1364  $\pm$  0.0000 \\
+UCM & linear & 0.62M (0.28\%) & 0.2286  $\pm$  0.0201 & 0.4054  $\pm$  0.0158 & 0.3119  $\pm$  0.0530 \\
+UCM & LoRA A+B (lr 1e-4) & 2.36M (1.04\%) & 0.2855  $\pm$  0.0137 & 0.4526  $\pm$  0.0096 & 0.6677  $\pm$  0.1548 \\
+UCM & LoRA A+B+C+D (ours) & 5.90M (2.57\%) & 0.5902  $\pm$  0.0343 & 0.6908  $\pm$  0.0162 & 2.6406  $\pm$  0.1596 \\
+UCM & Full fine-tuning & 224M (100\%) & 0.7560  $\pm$  0.0065 & 0.8193  $\pm$  0.0028 & 3.6663  $\pm$  0.0311 \\
+SYDNEY & zero-shot & 0 & 0.0000  $\pm$  0.0000 & 0.1866  $\pm$  0.0000 & 0.0672  $\pm$  0.0000 \\
+SYDNEY & linear & 0.62M (0.28\%) & 0.2162  $\pm$  0.0129 & 0.3909  $\pm$  0.0081 & 0.3266  $\pm$  0.1038 \\
+SYDNEY & LoRA A+B (lr 1e-4) & 2.36M (1.04\%) & 0.3270  $\pm$  0.0062 & 0.4983  $\pm$  0.0063 & 0.7488  $\pm$  0.0694 \\
+SYDNEY & LoRA A+B+C+D (ours) & 5.90M (2.57\%) & 0.4080  $\pm$  0.0259 & 0.5556  $\pm$  0.0133 & 1.3404  $\pm$  0.2671 \\
+SYDNEY & Full fine-tuning & 224M (100\%) & 0.5004  $\pm$  0.0093 & 0.6676  $\pm$  0.0113 & 2.0376  $\pm$  0.1548 \\
+RSICD & zero-shot & 0 & 0.0189  $\pm$  0.0000 & 0.1903  $\pm$  0.0000 & 0.0812  $\pm$  0.0000 \\
+RSICD & linear & 0.62M (0.28\%) & 0.1012  $\pm$  0.0062 & 0.2996  $\pm$  0.0063 & 0.0730  $\pm$  0.0101 \\
+RSICD & LoRA A+B (lr 1e-4) & 2.36M (1.04\%) & 0.1339  $\pm$  0.0052 & 0.3341  $\pm$  0.0073 & 0.1422  $\pm$  0.0325 \\
+RSICD & LoRA A+B+C+D (ours) & 5.90M (2.57\%) & 0.2193  $\pm$  0.0367 & 0.4326  $\pm$  0.0236 & 0.5856  $\pm$  0.1684 \\
+RSICD & Full fine-tuning & 224M (100\%) & 0.3463  $\pm$  0.0067 & 0.5610  $\pm$  0.0028 & 0.9850  $\pm$  0.0161 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E3 ablations on UCM (seed 42, test CIDEr; BLEU-4 / ROUGE-L)}
+\label{tab:t3}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Ablation & Config & CIDEr & BLEU-4 & ROUGE-L & \#Trainable \\
+\midrule
+Placement (r16, lr 5e-4) & A & 0.6602 & 0.2928 & 0.4567 & 1.18M \\
+ & B & 1.1900 & 0.3826 & 0.5389 & 1.18M \\
+ & A+B & 1.4735 & 0.4193 & 0.5705 & 2.36M \\
+ & A+B+C & 1.9872 & 0.4699 & 0.6081 & 3.83M \\
+ & A+B+C+D & 2.5224 & 0.5684 & 0.6896 & 5.90M \\
+Placement (r16, lr 1e-3) & A+B & 1.9626 & 0.4724 & 0.6247 & 2.36M \\
+ & A+B+C & 2.3159 & 0.5373 & 0.6447 & 3.83M \\
+ & A+B+C+D & 2.8232 & 0.6279 & 0.7071 & 5.90M \\
+Rank (ABCD, lr 5e-4, alpha=2r) & r=4 & 1.5392 & 0.4586 & 0.6101 & 1.47M \\
+ & r=8 & 1.8375 & 0.4928 & 0.6313 & 2.95M \\
+ & r=16 & 2.5224 & 0.5684 & 0.6896 & 5.90M \\
+ & r=32 & 2.4510 & 0.5758 & 0.6819 & 11.80M \\
+ & r=64 & 2.3071 & 0.5507 & 0.6672 & 23.59M \\
+Rank at lr 1e-3 & r=8 & 2.4615 & 0.5714 & 0.6741 & 2.95M \\
+ & r=16 & 2.8232 & 0.6279 & 0.7071 & 5.90M \\
+Learning rate (ABCD, r16) & 3e-4 & 2.0228 & 0.5143 & 0.6495 & 5.90M \\
+ & 5e-4 & 2.5224 & 0.5684 & 0.6896 & 5.90M \\
+ & 1e-3 & 2.8232 & 0.6279 & 0.7071 & 5.90M \\
+ & 1.5e-3 & 2.5518 & 0.5742 & 0.6832 & 5.90M \\
+ & 2e-3 & 2.6468 & 0.6106 & 0.7034 & 5.90M \\
+ & lr 2e-4 + head & 1.2488 & 0.2632 & 0.4706 & 6.52M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E4 few-shot on UCM (test CIDEr, 3 seeds mean $\pm$ sd)}
+\label{tab:t4}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Ratio (n\_train) & LoRA ABCD & Full FT & Linear & LoRA - full \\
+\midrule
+1\% (17) & 0.6969  $\pm$  0.1089 & 0.6682  $\pm$  0.1572 & 0.2781  $\pm$  0.0182 & +0.0287 \\
+5\% (84) & 1.1353  $\pm$  0.2735 & 1.3053  $\pm$  0.0957 & 0.4451  $\pm$  0.0372 & -0.1700 \\
+10\% (168) & 1.6841  $\pm$  0.3425 & 1.6288  $\pm$  0.2127 & 0.3383  $\pm$  0.0135 & +0.0553 \\
+25\% (420) & 1.8067  $\pm$  0.4434 & 2.3137  $\pm$  0.0208 & 0.2064  $\pm$  0.0410 & -0.5070 \\
+50\% (840) & 2.3673  $\pm$  0.1869 & 3.2872  $\pm$  0.0672 & 0.2129  $\pm$  0.0628 & -0.9199 \\
+100\%\% (1680) & 2.6406  $\pm$  0.1596 & 3.6663  $\pm$  0.0311 & 0.3119  $\pm$  0.0530 & -1.0257 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E5 zero-shot transfer and E5b 1-epoch adaptation (test CIDEr)}
+\label{tab:t5}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Transfer & LoRA & Full FT & Target zero-shot & LoRA drop vs in-domain \\
+\midrule
+RSICD  $\to$  SYDNEY & 0.2295 & 0.2577 & 0.0672 & 67\% \\
+RSICD  $\to$  UCM & 0.3412 & 0.4265 & 0.1364 & 52\% \\
+SYDNEY  $\to$  RSICD & 0.0848 & 0.1117 & 0.0812 & 95\% \\
+SYDNEY  $\to$  UCM & 0.2909 & 0.3512 & 0.1364 & 82\% \\
+UCM  $\to$  RSICD & 0.1474 & 0.2077 & 0.0812 & 95\% \\
+UCM  $\to$  SYDNEY & 0.2759 & 0.3277 & 0.0672 & 90\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E6 human evaluation (UCM, 50 images × 6 candidates, blind)}
+\label{tab:t6}
+\small
+\begin{tabular}{lccccc}
+\toprule
+System & Relevance & Accuracy & Fluency & Avg & Content (rel+acc)/2 \\
+\midrule
+zero-shot & 3.200 & 3.240 & 4.780 & 3.740 & 3.220 \\
+linear & 3.820 & 3.660 & 2.420 & 3.300 & 3.740 \\
+lora\_AB & 3.400 & 3.120 & 3.500 & 3.340 & 3.260 \\
+lora\_ABCD & 4.940 & 4.700 & 4.580 & 4.740 & 4.820 \\
+full & 4.960 & 4.940 & 4.740 & 4.880 & 4.950 \\
+neg\_mismatch & 1.220 & 1.180 & 4.860 & 2.420 & 1.200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E7 efficiency}
+\label{tab:t7}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Dataset & Mode & \#Trainable & \% & Checkpoint (MB) & Peak GPU (GB) & s/epoch & Train (min) \\
+\midrule
+ucm & full & 224.00M & 100.000 & 895.9 & 5.43 & 54.0 & 13.5 \\
+ucm & lora & 5.90M & 2.566 & 23.6 & 3.09 & 46.9 & 11.7 \\
+ucm & linear & 0.62M & 0.276 & 895.9 & 1.55 & 18.1 & 4.5 \\
+sydney & full & 224.00M & 100.000 & 895.9 & 5.43 & 12.4 & 3.1 \\
+sydney & lora & 5.90M & 2.566 & 23.6 & 3.09 & 14.4 & 3.6 \\
+sydney & linear & 0.62M & 0.276 & 895.9 & 1.55 & 5.8 & 1.5 \\
+rsicd & full & 224.00M & 100.000 & 895.9 & 5.43 & 207.8 & 51.9 \\
+rsicd & lora & 5.90M & 2.566 & 23.6 & 3.09 & 258.1 & 64.5 \\
+rsicd & linear & 0.62M & 0.276 & 895.9 & 1.55 & 95.0 & 23.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E8 error/style profile (test predictions)}
+\label{tab:t8}
+\small
+\begin{tabular}{lccccccccccc}
+\toprule
+Dataset & System & Uniq & Tpl3 & Len & Rep2 & TokenF1 & ColorCov & NumCov & SceneCov & CIDEr & <0.5 \\
+\midrule
+ucm & zero-shot & 0.619 & 0.376 & 9.1 & 0.016 & 0.190 & 0.087 & 0.159 & 0.781 & 0.136 & 0.933 \\
+ucm & full\_s42 & 0.614 & 0.424 & 12.5 & 0.004 & 0.708 & 0.565 & 0.847 & 0.971 & 3.635 & 0.057 \\
+ucm & lora\_ABCD\_s42 & 0.552 & 0.457 & 14.5 & 0.006 & 0.671 & 0.609 & 0.864 & 0.967 & 2.823 & 0.071 \\
+ucm & lora\_ABCD\_lr5e-4 & 0.667 & 0.319 & 15.1 & 0.027 & 0.661 & 0.630 & 0.875 & 0.962 & 2.522 & 0.100 \\
+ucm & lora\_AB\_s42 & 0.819 & 0.152 & 22.5 & 0.101 & 0.527 & 0.478 & 0.909 & 0.995 & 0.503 & 0.686 \\
+ucm & linear\_s42 & 0.771 & 0.191 & 25.8 & 0.350 & 0.562 & 0.533 & 0.807 & 0.957 & 0.330 & 0.814 \\
+sydney & zero-shot & 0.552 & 0.500 & 8.4 & 0.005 & 0.198 & 0.111 & 0.489 & 0.661 & 0.067 & 0.983 \\
+sydney & full\_s42 & 0.379 & 0.690 & 16.1 & 0.005 & 0.606 & 0.778 & 1.000 & 0.946 & 1.867 & 0.138 \\
+sydney & lora\_ABCD\_s42 & 0.431 & 0.638 & 16.8 & 0.030 & 0.562 & 0.778 & 1.000 & 0.982 & 1.597 & 0.379 \\
+sydney & lora\_AB\_s42 & 0.828 & 0.069 & 21.2 & 0.121 & 0.580 & 0.500 & 1.000 & 1.000 & 0.716 & 0.483 \\
+sydney & linear\_s42 & 0.500 & 0.552 & 9.1 & 0.002 & 0.366 & 0.361 & 1.000 & 0.946 & 0.393 & 0.690 \\
+rsicd & zero-shot & 0.356 & 0.676 & 8.5 & 0.011 & 0.165 & 0.090 & 0.269 & 0.794 & 0.081 & 0.963 \\
+rsicd & full\_s42 & 0.571 & 0.434 & 11.2 & 0.002 & 0.411 & 0.713 & 0.826 & 0.924 & 0.969 & 0.291 \\
+rsicd & lora\_AB\_s42 & 0.900 & 0.084 & 26.0 & 0.135 & 0.382 & 0.896 & 0.968 & 0.979 & 0.129 & 0.927 \\
+rsicd & linear\_s42 & 0.703 & 0.283 & 26.7 & 0.321 & 0.369 & 0.908 & 0.942 & 0.948 & 0.066 & 0.964 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired bootstrap (per-image CIDEr, B=2000)}
+\label{tab:t9}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Dataset & A & B & diff & 95\% CI & p \\
+\midrule
+ucm & zero-shot & full\_s42 & -3.4990 & [-3.7260, -3.2718] & 0.0010 \\
+ucm & zero-shot & lora\_ABCD\_s42 & -2.6868 & [-2.9105, -2.4707] & 0.0010 \\
+ucm & zero-shot & lora\_AB\_s42 & -0.3669 & [-0.4826, -0.2683] & 0.0010 \\
+ucm & zero-shot & linear\_s42 & -0.1935 & [-0.3116, -0.0942] & 0.0010 \\
+ucm & full\_s42 & lora\_ABCD\_s42 & +0.8121 & [+0.6256, +1.0094] & 0.0010 \\
+ucm & full\_s42 & lora\_AB\_s42 & +3.1320 & [+2.8934, +3.3790] & 0.0010 \\
+ucm & full\_s42 & linear\_s42 & +3.3055 & [+3.0711, +3.5390] & 0.0010 \\
+ucm & lora\_ABCD\_s42 & lora\_AB\_s42 & +2.3199 & [+2.1073, +2.5346] & 0.0010 \\
+ucm & lora\_ABCD\_s42 & linear\_s42 & +2.4933 & [+2.2646, +2.7083] & 0.0010 \\
+ucm & lora\_AB\_s42 & linear\_s42 & +0.1734 & [+0.0387, +0.3039] & 0.0150 \\
+sydney & zero-shot & full\_s42 & -1.7994 & [-2.2240, -1.4038] & 0.0010 \\
+sydney & zero-shot & lora\_ABCD\_s42 & -1.5297 & [-1.9299, -1.1460] & 0.0010 \\
+sydney & zero-shot & lora\_AB\_s42 & -0.6489 & [-0.8734, -0.4530] & 0.0010 \\
+sydney & zero-shot & linear\_s42 & -0.3255 & [-0.4067, -0.2482] & 0.0010 \\
+sydney & full\_s42 & lora\_ABCD\_s42 & +0.2697 & [-0.0450, +0.5628] & 0.0880 \\
+sydney & full\_s42 & lora\_AB\_s42 & +1.1505 & [+0.7113, +1.6170] & 0.0010 \\
+sydney & full\_s42 & linear\_s42 & +1.4739 & [+1.1101, +1.8630] & 0.0010 \\
+sydney & lora\_ABCD\_s42 & lora\_AB\_s42 & +0.8808 & [+0.4555, +1.3041] & 0.0010 \\
+sydney & lora\_ABCD\_s42 & linear\_s42 & +1.2042 & [+0.8432, +1.5948] & 0.0010 \\
+sydney & lora\_AB\_s42 & linear\_s42 & +0.3233 & [+0.1193, +0.5558] & 0.0020 \\
+rsicd & zero-shot & full\_s42 & -0.8879 & [-0.9315, -0.8472] & 0.0010 \\
+rsicd & zero-shot & lora\_AB\_s42 & -0.0475 & [-0.0683, -0.0273] & 0.0010 \\
+rsicd & zero-shot & linear\_s42 & +0.0148 & [+0.0005, +0.0292] & 0.0470 \\
+rsicd & full\_s42 & lora\_AB\_s42 & +0.8404 & [+0.7971, +0.8870] & 0.0010 \\
+rsicd & full\_s42 & linear\_s42 & +0.9027 & [+0.8609, +0.9471] & 0.0010 \\
+rsicd & lora\_AB\_s42 & linear\_s42 & +0.0623 & [+0.0425, +0.0833] & 0.0010 \\
+\bottomrule
+\end{tabular}
+\end{table}
+

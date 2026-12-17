@@ -1,0 +1,18 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+
+# large data and model weights
+data/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# checkpoints and raw logs (regenerate with scripts/)
+outputs/runs/
+outputs/probe_rsicd_s42/
+outputs/*.log
+outputs/*.jsonl

@@ -1,0 +1,78 @@
+{
+  "data": "ucm",
+  "base": "eval_ucm_full_s42_test.json",
+  "variants": {
+    "base": {
+      "Bleu_4": 0.7518,
+      "ROUGE_L": 0.8204,
+      "CIDEr": 3.6353,
+      "dCIDEr_vs_base": 0.0,
+      "CLIPScore": 0.7244,
+      "MRR": 0.2525,
+      "R@1": 0.0952
+    },
+    "trunc": {
+      "Bleu_4": 0.2636,
+      "ROUGE_L": 0.4625,
+      "CIDEr": 1.1968,
+      "dCIDEr_vs_base": -2.4385,
+      "CLIPScore": 0.688,
+      "MRR": 0.2187,
+      "R@1": 0.0857
+    },
+    "repeat": {
+      "Bleu_4": 0.3536,
+      "ROUGE_L": 0.5873,
+      "CIDEr": 0.3459,
+      "dCIDEr_vs_base": -3.2894,
+      "CLIPScore": 0.7177,
+      "MRR": 0.251,
+      "R@1": 0.1
+    },
+    "shuffle": {
+      "Bleu_4": 0.0475,
+      "ROUGE_L": 0.4058,
+      "CIDEr": 1.4319,
+      "dCIDEr_vs_base": -2.2034,
+      "CLIPScore": 0.6932,
+      "MRR": 0.216,
+      "R@1": 0.0762
+    },
+    "mismatch": {
+      "Bleu_4": 0.0631,
+      "ROUGE_L": 0.2926,
+      "CIDEr": 0.1579,
+      "dCIDEr_vs_base": -3.4774,
+      "CLIPScore": 0.5554,
+      "MRR": 0.0239,
+      "R@1": 0.0048
+    },
+    "template": {
+      "Bleu_4": 0.0,
+      "ROUGE_L": 0.2715,
+      "CIDEr": 0.1104,
+      "dCIDEr_vs_base": -3.5249,
+      "CLIPScore": 0.631,
+      "MRR": 0.0282,
+      "R@1": 0.0048
+    },
+    "generic": {
+      "Bleu_4": 0.0,
+      "ROUGE_L": 0.2622,
+      "CIDEr": 0.0152,
+      "dCIDEr_vs_base": -3.6202,
+      "CLIPScore": 0.6101,
+      "MRR": 0.0282,
+      "R@1": 0.0048
+    },
+    "oracle": {
+      "Bleu_4": 1.0,
+      "ROUGE_L": 1.0,
+      "CIDEr": 4.8372,
+      "dCIDEr_vs_base": 1.2019,
+      "CLIPScore": 0.7307,
+      "MRR": 0.2525,
+      "R@1": 0.0905
+    }
+  }
+}

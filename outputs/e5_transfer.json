@@ -1,0 +1,124 @@
+{
+  "rows": [
+    {
+      "src": "rsicd",
+      "kind": "full",
+      "tgt": "sydney",
+      "Bleu_4": 0.0615,
+      "ROUGE_L": 0.3096,
+      "CIDEr": 0.2577,
+      "zero_target": 0.0672,
+      "in_domain": 0.9691
+    },
+    {
+      "src": "rsicd",
+      "kind": "full",
+      "tgt": "ucm",
+      "Bleu_4": 0.0782,
+      "ROUGE_L": 0.3472,
+      "CIDEr": 0.4265,
+      "zero_target": 0.1364,
+      "in_domain": 0.9691
+    },
+    {
+      "src": "rsicd",
+      "kind": "lora",
+      "tgt": "sydney",
+      "Bleu_4": 0.0308,
+      "ROUGE_L": 0.2581,
+      "CIDEr": 0.2295,
+      "zero_target": 0.0672,
+      "in_domain": 0.7061
+    },
+    {
+      "src": "rsicd",
+      "kind": "lora",
+      "tgt": "ucm",
+      "Bleu_4": 0.0511,
+      "ROUGE_L": 0.2478,
+      "CIDEr": 0.3412,
+      "zero_target": 0.1364,
+      "in_domain": 0.7061
+    },
+    {
+      "src": "sydney",
+      "kind": "full",
+      "tgt": "rsicd",
+      "Bleu_4": 0.0358,
+      "ROUGE_L": 0.2881,
+      "CIDEr": 0.1117,
+      "zero_target": 0.0812,
+      "in_domain": 1.8666
+    },
+    {
+      "src": "sydney",
+      "kind": "full",
+      "tgt": "ucm",
+      "Bleu_4": 0.1152,
+      "ROUGE_L": 0.3726,
+      "CIDEr": 0.3512,
+      "zero_target": 0.1364,
+      "in_domain": 1.8666
+    },
+    {
+      "src": "sydney",
+      "kind": "lora",
+      "tgt": "rsicd",
+      "Bleu_4": 0.0251,
+      "ROUGE_L": 0.2228,
+      "CIDEr": 0.0848,
+      "zero_target": 0.0812,
+      "in_domain": 1.5969
+    },
+    {
+      "src": "sydney",
+      "kind": "lora",
+      "tgt": "ucm",
+      "Bleu_4": 0.0974,
+      "ROUGE_L": 0.3037,
+      "CIDEr": 0.2909,
+      "zero_target": 0.1364,
+      "in_domain": 1.5969
+    },
+    {
+      "src": "ucm",
+      "kind": "full",
+      "tgt": "rsicd",
+      "Bleu_4": 0.0679,
+      "ROUGE_L": 0.3298,
+      "CIDEr": 0.2077,
+      "zero_target": 0.0812,
+      "in_domain": 3.6353
+    },
+    {
+      "src": "ucm",
+      "kind": "full",
+      "tgt": "sydney",
+      "Bleu_4": 0.2284,
+      "ROUGE_L": 0.4198,
+      "CIDEr": 0.3277,
+      "zero_target": 0.0672,
+      "in_domain": 3.6353
+    },
+    {
+      "src": "ucm",
+      "kind": "lora",
+      "tgt": "rsicd",
+      "Bleu_4": 0.041,
+      "ROUGE_L": 0.2315,
+      "CIDEr": 0.1474,
+      "zero_target": 0.0812,
+      "in_domain": 2.8232
+    },
+    {
+      "src": "ucm",
+      "kind": "lora",
+      "tgt": "sydney",
+      "Bleu_4": 0.1944,
+      "ROUGE_L": 0.3692,
+      "CIDEr": 0.2759,
+      "zero_target": 0.0672,
+      "in_domain": 2.8232
+    }
+  ]
+}

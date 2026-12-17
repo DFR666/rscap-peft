@@ -1,0 +1,301 @@
+item_id,slot,image_file,caption,relevance,accuracy,fluency,notes
+ucm_01,0,UCM_1809.jpg,the trees are bare,3,5,5,
+ucm_01,1,UCM_1809.jpg,this is a sparse residential area with a villa surrounded by plants and some cars parked there,5,5,5,
+ucm_01,2,UCM_1809.jpg,this is a dense forest with many houses and plants in the sparse residential area,3,2,4,count/density wrong
+ucm_01,3,UCM_1809.jpg,a house with plants surrounded and some cars parked beside.,5,5,4,
+ucm_01,4,UCM_1809.jpg,this is a sparse residential area with a house surrounded by trees and lawn in the sparse residential area,5,5,3,repeat
+ucm_01,5,UCM_1809.jpg,it is a small baseball diamond with sand and grass.,1,1,5,wrong scene
+ucm_02,0,UCM_781.jpg,lots of dark green trees in the dense forest lots of dark green trees in the dense residential area lots of plants in the dense forest royaltyl,4,3,2,repeat; hallucination; garbled
+ucm_02,1,UCM_781.jpg,this is a dense forest with lots of dark green plants in the dense forest the dense forest is a dense forest with lots of dark green plants,5,5,2,repeat
+ucm_02,2,UCM_781.jpg,aerial view of a forest,5,5,5,
+ucm_02,3,UCM_781.jpg,a villa with lush plants surrounded is in the sparse residential area.,1,1,5,wrong scene
+ucm_02,4,UCM_781.jpg,this is a dense forest with lots of green plants.,5,5,5,
+ucm_02,5,UCM_781.jpg,there are lots of dark green trees in the dense forest person,5,4,4,hallucination
+ucm_03,0,UCM_902.jpg,an aerial view of a golf course,5,5,5,
+ucm_03,1,UCM_902.jpg,this is a part of a golf course with green turfs and some bunkers and trees in the turfs are a piece of cropland,5,4,3,hallucination; grammar
+ucm_03,2,UCM_902.jpg,this is a part of a golf course with green turfs and some bunkers and trees with a trail goes through the turfs,5,5,4,
+ucm_03,3,UCM_902.jpg,this is a medium residential area with a road goes through this area.,1,1,4,wrong scene
+ucm_03,4,UCM_902.jpg,this is a part of a golf course with turfs and some bunkers and trees,5,5,4,
+ucm_03,5,UCM_902.jpg,this is a part of a golf course with turfs and some bunkers and trees.,5,5,4,
+ucm_04,0,UCM_1835.jpg,this is a sparse residential area with a villa surrounded by trees and lawn in the area is a dense residential area with a villa surrounded by trees,4,3,2,repeat; density wrong
+ucm_04,1,UCM_1835.jpg,there are two tennis courts arranged neatly and surrounded by some houses.,1,1,5,wrong scene
+ucm_04,2,UCM_1835.jpg,this is a medium residential area with a road goes through this area and some houses are surrounded by trees and lawn,5,4,4,density wrong
+ucm_04,3,UCM_1835.jpg,an aerial view of a neighborhood with houses in the background,5,4,5,
+ucm_04,4,UCM_1835.jpg,this is a sparse residential area with a villa surrounded by lawn and some cars parked beside,5,4,4,hallucination
+ucm_04,5,UCM_1835.jpg,a villa with grey roofs is surrounded by trees and lawn in the sparse residential area.,5,5,5,
+ucm_05,0,UCM_782.jpg,this is a dense forest with lots of green trees and a road goes through this area,5,4,4,hallucination
+ucm_05,1,UCM_782.jpg,there are lots of houses arranged neatly and some plants arround them.,1,1,4,wrong scene
+ucm_05,2,UCM_782.jpg,lots of dark green trees in the dense forest lots of dark green trees in the dense forest lots of dark green in the dense,5,5,2,repeat; truncated
+ucm_05,3,UCM_782.jpg,there are lots of dark green plants in the dense forest.,5,5,5,
+ucm_05,4,UCM_782.jpg,a green forest with lots of trees in the background,5,5,5,
+ucm_05,5,UCM_782.jpg,there are lots of dark green plants in the dense forest in the dense forest lots of dark green plants in the dense forest in the dense forest,5,5,2,repeat
+ucm_06,0,UCM_230.jpg,there is a white storage tank on the lawn and some buildings beside and a road goes to the lawn with a car parked beside,1,1,4,wrong scene; hallucination
+ucm_06,1,UCM_230.jpg,it is a very old baseball diamond compose of sand and weeds.,5,5,4,
+ucm_06,2,UCM_230.jpg,an aerial view of a large building,1,1,5,wrong scene
+ucm_06,3,UCM_230.jpg,there is a piece of farmland.,1,1,5,wrong scene
+ucm_06,4,UCM_230.jpg,a regular baseball diamond compose of manicured lawns and sand,5,4,4,condition wrong
+ucm_06,5,UCM_230.jpg,a storage tank is on the lawn and some buildings beside the lawn and some buildings beside the lawn and some cars beside the lawn beside the lawn,1,1,2,wrong scene; repeat
+ucm_07,0,UCM_1870.jpg,an aerial view of a house in the woods,5,5,5,
+ucm_07,1,UCM_1870.jpg,a villa with plants surrounded is in the sparse residential area and a road goes through this area,5,4,4,hallucination
+ucm_07,2,UCM_1870.jpg,a villa with grey roofs is surrounded by lawn in the sparse residential area.,5,5,5,
+ucm_07,3,UCM_1870.jpg,this is a dense residential area with lots of houses arranged neatly and a road goes through them vector,2,2,3,count/density wrong; garbled
+ucm_07,4,UCM_1870.jpg,a villa with plants surrounded is in the sparse residential area.,5,5,5,
+ucm_07,5,UCM_1870.jpg,a house with plants surrounded and some cars parked beside in the sparse residential area,5,4,4,hallucination
+ucm_08,0,UCM_406.jpg,an aerial view of a city with many buildings,4,4,5,
+ucm_08,1,UCM_406.jpg,an airplane is surrounded with some cars in the airport.,1,1,5,wrong scene
+ucm_08,2,UCM_406.jpg,it is a medium residential area with lots of houses arranged neatly and a road goes through this area,1,1,4,wrong scene
+ucm_08,3,UCM_406.jpg,there are some buildings with white and blue roofs and a road goes through them,5,5,5,
+ucm_08,4,UCM_406.jpg,there are some buildings with blue roofs.,5,5,5,
+ucm_08,5,UCM_406.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area a,1,1,3,wrong scene; truncated
+ucm_09,0,UCM_2083.jpg,there are two tennis courts arranged neatly and surrounded by some plants in the medium residential area,5,5,5,
+ucm_09,1,UCM_2083.jpg,there are two tennis courts surrounded by some plants and buildings.,5,5,5,
+ucm_09,2,UCM_2083.jpg,there is a small tennis court and surrounded by some plants and a road beside,4,3,4,count wrong
+ucm_09,3,UCM_2083.jpg,"an aerial view of houses in the suburbs of los, california",3,3,4,unsupported location
+ucm_09,4,UCM_2083.jpg,it is a straight runway with some white mark lines on it.,1,1,5,wrong scene
+ucm_09,5,UCM_2083.jpg,there are some tennis courts surrounded by some plants and houses with a road beside a swimming pool & a road beside the two buildings,5,5,2,repeat; grammar
+ucm_10,0,UCM_1496.jpg,an overpass with a road go across another roads diagonally with some cars on the roads,5,5,4,
+ucm_10,1,UCM_1496.jpg,an aerial view of a parking lot,1,1,5,wrong scene
+ucm_10,2,UCM_1496.jpg,an overpass with a road go across another roads diagonally with a road go across another roads diagonally with a road go across another roads,5,5,2,repeat; truncated
+ucm_10,3,UCM_1496.jpg,many mobile homes are closed to each other in the mobile home park.,1,1,4,wrong scene
+ucm_10,4,UCM_1496.jpg,an overpass with a road go across another roads diagonally with some cars on the roads,5,5,4,
+ucm_10,5,UCM_1496.jpg,an overpass with a road go across another roads diagonally with some cars on the roads.,5,5,4,
+ucm_11,0,UCM_2046.jpg,an aerial view of a residential area,3,5,5,
+ucm_11,1,UCM_2046.jpg,it is a medium residential area with a narrow road goes through this area with a narrow road goes through this area with a narrow road goes through,3,5,2,repeat; truncated
+ucm_11,2,UCM_2046.jpg,it is a dense residential area with a road goes through this area and some houses are surrounded by trees and lawn,3,4,4,density wrong
+ucm_11,3,UCM_2046.jpg,there are two tennis courts arranged neatly and surrounded by some houses.,5,5,5,
+ucm_11,4,UCM_2046.jpg,there are two tennis courts arranged neatly and surrounded by some houses and a swimming pool in the middle of the,5,4,3,position wrong; truncated
+ucm_11,5,UCM_2046.jpg,there are three tennis courts arranged neatly and surrounded by some trees.,4,3,5,count wrong
+ucm_12,0,UCM_1257.jpg,there are some withered trees in the forest.,1,1,5,wrong scene
+ucm_12,1,UCM_1257.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area & this is a medium residential area,2,2,3,category wrong; grammar
+ucm_12,2,UCM_1257.jpg,many mobile homes are closed to each other in the mobile home park and some roads go through this area and some roads go through the mobile home,2,2,2,category wrong; repeat; truncated
+ucm_12,3,UCM_1257.jpg,an aerial view of a neighborhood,5,5,5,
+ucm_12,4,UCM_1257.jpg,this is a medium residential area with a road goes through this area.,5,5,4,
+ucm_12,5,UCM_1257.jpg,this is a medium residential area with a narrow road goes through this area,5,5,4,
+ucm_13,0,UCM_1101.jpg,an intersection with some houses and plants at the corners.,5,5,5,
+ucm_13,1,UCM_1101.jpg,lots of cars parked in lines in the parking lot.,1,1,5,wrong scene
+ucm_13,2,UCM_1101.jpg,it is a medium residential area with a road goes through this area and a road goes through this area with a road goes through this area,3,3,2,category wrong; repeat
+ucm_13,3,UCM_1101.jpg,a medium residential area with a road goes through this area and some buildings are on the ground,3,4,4,
+ucm_13,4,UCM_1101.jpg,an intersection with some houses and plants at the corners,5,5,5,
+ucm_13,5,UCM_1101.jpg,an aerial view of a small town,3,4,5,
+ucm_14,0,UCM_272.jpg,this is a old baseball diamond.,5,5,4,
+ucm_14,1,UCM_272.jpg,this is a part of a golf course with green turfs and some bunkers and some bunkers and withered trees in the turfs and lawn,1,1,2,wrong scene; repeat
+ucm_14,2,UCM_272.jpg,a part of a golf course with green turfs and some bunkers and withered trees as a trail goes through the turfs,1,1,4,wrong scene
+ucm_14,3,UCM_272.jpg,an aerial view of a field with several tents,1,1,5,hallucination
+ucm_14,4,UCM_272.jpg,it is a small old baseball diamond with sand and weeds,5,5,4,
+ucm_14,5,UCM_272.jpg,it is a straight runway with some mark lines on it.,1,1,5,wrong scene
+ucm_15,0,UCM_303.jpg,this is a beach with blue sea and white sands.,5,5,5,
+ucm_15,1,UCM_303.jpg,waves are slapping a white sand beach and throwing up white foams,5,5,5,
+ucm_15,2,UCM_303.jpg,it is a piece of farmland.,1,1,5,wrong scene
+ucm_15,3,UCM_303.jpg,waves slapping a white sand beach throw up white foams and throw up white foams throw up white foams throw up white foams throw,5,5,2,repeat; truncated
+ucm_15,4,UCM_303.jpg,an aerial view of a beach with waves crashing on the sand,5,5,5,
+ucm_15,5,UCM_303.jpg,waves slapping a white sand beach throw up white foams over and over again to and again to again to again to again to again to again,5,5,2,repeat; garbled
+ucm_16,0,UCM_1618.jpg,this is a part of a golf course with green turfs and some bunkers and trees with a trail go through the turfs,1,1,4,wrong scene
+ucm_16,1,UCM_1618.jpg,this is a river with green plants on both banks of the river and a river on both banks of the river is a river with green plants,5,5,2,repeat
+ucm_16,2,UCM_1618.jpg,it is a straight runway with some mark lines on it.,1,1,5,wrong scene
+ucm_16,3,UCM_1618.jpg,it is a river with dense forest on both banks of the river.,5,5,5,
+ucm_16,4,UCM_1618.jpg,an aerial view of a river and trees,5,5,5,
+ucm_16,5,UCM_1618.jpg,it is a river with dense forest on both banks of the river and some boats moored to the bank,5,4,5,hallucination
+ucm_17,0,UCM_366.jpg,the waves come over again and again to the sand beach and throw up white foams,5,5,4,
+ucm_17,1,UCM_366.jpg,it is a river with green water and white sands on the banks and trees on the banks and a road goes up to the river,1,1,4,wrong scene; hallucination
+ucm_17,2,UCM_366.jpg,an intersection with two roads vertical to each other.,1,1,5,wrong scene
+ucm_17,3,UCM_366.jpg,waves slapping a white sand beach over and over and over again and throw up white foams on the white sands beach over and over and throw,5,5,2,repeat; truncated
+ucm_17,4,UCM_366.jpg,an aerial view of a plane flying over the ocean,2,1,5,hallucination
+ucm_17,5,UCM_366.jpg,the waves slapping a white sand beach over and over again.,5,5,4,
+ucm_18,0,UCM_12.jpg,there are two tennis courts arranged neatly and surrounded by some plants.,1,1,5,wrong scene
+ucm_18,1,UCM_12.jpg,there is a piece of cropland in the golf course with green turfs and some bunkers and some bunkers and trees in the turf,2,2,3,hallucination; repeat
+ucm_18,2,UCM_12.jpg,here is a piece of farmland and some plants in the cropland ך,5,5,4,stray character
+ucm_18,3,UCM_12.jpg,it is a piece of cropland with no grass and no plants on it it is a piece of lawn and no grass on the lawn and,4,3,2,contradiction; repeat; truncated
+ucm_18,4,UCM_12.jpg,there is a piece of cropland.,5,5,5,
+ucm_18,5,UCM_12.jpg,a green and white striped background with horizontal lines,3,5,5,
+ucm_19,0,UCM_2044.jpg,there are two tennis courts arranged neatly and surrounded by some plants and some cars beside is a parking lot with some cars beside is a parking lot,4,3,2,count wrong; repeat
+ucm_19,1,UCM_2044.jpg,there is a piece of farmland.,1,1,5,wrong scene
+ucm_19,2,UCM_2044.jpg,there are eight tennis courts arranged neatly and surrounded by some many plants.,5,5,4,
+ucm_19,3,UCM_2044.jpg,there are eight tennis courts arranged in two lines and surrounded by some trees and lawn,5,5,5,
+ucm_19,4,UCM_2044.jpg,there are two tennis courts arranged neatly and surrounded by some plants and a road go through the two buildings a,3,2,3,count wrong; hallucination; truncated
+ucm_19,5,UCM_2044.jpg,an aerial view of a tennis court with a tennis court in the background,4,3,3,count wrong; repeat
+ucm_20,0,UCM_70.jpg,a close up of a blue and white striped fabric,1,1,5,wrong scene
+ucm_20,1,UCM_70.jpg,it is a piece of cropland.,5,5,5,
+ucm_20,2,UCM_70.jpg,there is a piece of cropland with a few plants on the ground and a few patches of grass in the ground,5,4,4,detail wrong
+ucm_20,3,UCM_70.jpg,an overpass with a road go across another two roads diagonally with some cars on the roads.,1,1,4,wrong scene
+ucm_20,4,UCM_70.jpg,here is a piece of farmland and some plants in the cropland ך,5,5,4,stray character
+ucm_20,5,UCM_70.jpg,it is a piece of cropland a piece of cropland a piece of cropland a piece of cropland a piece of cropland a,5,5,2,repeat; truncated
+ucm_21,0,UCM_2054.jpg,an aerial view of a tennis court and houses,5,4,5,count wrong
+ucm_21,1,UCM_2054.jpg,a big storage tank is on the ground.,1,1,5,wrong scene
+ucm_21,2,UCM_2054.jpg,there are two tennis courts arranged neatly and surrounded by some plants and houses with a swimming pool in the sparse residential area,5,5,5,
+ucm_21,3,UCM_2054.jpg,there are two tennis courts arranged neatly and surrounded by some plants.,5,5,5,
+ucm_21,4,UCM_2054.jpg,there are two tennis courts arranged neatly and surrounded by some plants in the medium residential area,5,4,5,density wrong
+ucm_21,5,UCM_2054.jpg,there are three tennis courts arranged neatly and surrounded by some trees and swimming pools beside,4,3,5,count wrong
+ucm_22,0,UCM_1923.jpg,a storage tank is in the lawn and some houses beside.,5,4,5,count/category imprecise
+ucm_22,1,UCM_1923.jpg,an aerial view of houses in a residential area,2,2,5,category wrong
+ucm_22,2,UCM_1923.jpg,there are two tennis courts arranged neatly and surrounded by some plants and a road beside a house and a car parked beside,1,1,4,wrong scene
+ucm_22,3,UCM_1923.jpg,this is a old baseball diamond compose of a baseball diamond compose of sand and sand and sand and sand and sand and sand and sand and sand,1,1,1,wrong scene; repeat; garbled
+ucm_22,4,UCM_1923.jpg,this is a medium residential area with a road goes through this area.,1,1,4,wrong scene
+ucm_22,5,UCM_1923.jpg,a small storage tank is on the lawn and some cars parked on the ground in the background,5,4,5,count imprecise
+ucm_23,0,UCM_1702.jpg,it is a straight runway with some white mark lines on it and some white mark lines on it and some white mark lines on it,5,5,2,repeat
+ucm_23,1,UCM_1702.jpg,it is a straight runway with some white mark lines on it it is a runway with some mark lines on it and a car on the ground,5,4,2,repeat; hallucination
+ucm_23,2,UCM_1702.jpg,it is a straight runway with some mark lines on it.,5,5,5,
+ucm_23,3,UCM_1702.jpg,it is a straight runway with some white mark lines on it,5,5,5,
+ucm_23,4,UCM_1702.jpg,two white airplanes are stopped at the airport.,2,1,5,hallucination
+ucm_23,5,UCM_1702.jpg,an aerial view of the runway at the airport,5,5,5,
+ucm_24,0,UCM_1081.jpg,many boats docked neatly at the harbor and the water is deep blue.,5,5,5,
+ucm_24,1,UCM_1081.jpg,lots of boats docked in lines at the harbor and the water is deep blue and deep blue the boats are closed to each other,5,5,3,repeat; grammar
+ucm_24,2,UCM_1081.jpg,lots of boats docked neatly at the harbor and the boats are closed to each other,5,5,4,
+ucm_24,3,UCM_1081.jpg,an image of the letters that are all over the world,1,1,1,unrelated; garbled
+ucm_24,4,UCM_1081.jpg,lots of boats docked in lines at the harbor and the boats are closed to each other the boats are closed to each other,5,5,3,repeat
+ucm_24,5,UCM_1081.jpg,a part of a golf course with green turfs and some bunkers and withered trees.,1,1,5,wrong scene
+ucm_25,0,UCM_1623.jpg,green plants flourish on both banks of the river.,5,5,5,
+ucm_25,1,UCM_1623.jpg,an aerial view of a train passing through a forest,2,1,5,hallucination
+ucm_25,2,UCM_1623.jpg,this is a river with a river go across another river with a river go across another river with a river go across another river with a river,4,2,2,structure wrong; repeat; truncated
+ucm_25,3,UCM_1623.jpg,it is a river with dense forest on both banks of the river and a road on the other side,5,5,5,
+ucm_25,4,UCM_1623.jpg,this is a part of a golf course with turfs and some bunkers and trees with a trail goes through the turfs,1,1,4,wrong scene
+ucm_25,5,UCM_1623.jpg,a busy intersection with some houses and plants at the corners.,1,1,5,wrong scene
+ucm_26,0,UCM_500.jpg,it is a piece of farmland.,1,1,5,wrong scene
+ucm_26,1,UCM_500.jpg,lots of plants scattered in the loess ground in the loess park acton,5,4,4,unsupported location
+ucm_26,2,UCM_500.jpg,a close up view of the surface of a concrete wall,1,1,5,wrong scene
+ucm_26,3,UCM_500.jpg,lots of plants scattered on the ground and some plants scattered on the ground and some plants scattered on the ground and some plants scattered on the ground,5,5,2,repeat
+ucm_26,4,UCM_500.jpg,lots of plants scattered on the ground..,5,5,4,
+ucm_26,5,UCM_500.jpg,some grey plants are scattered in the loess ground the area,5,5,4,
+ucm_27,0,UCM_1532.jpg,it is a parking lot with many cars parked neatly and some plants beside the parking lot is a parking lot with many cars parked neatly,5,5,3,repeat
+ucm_27,1,UCM_1532.jpg,an aerial view of a parking lot,5,5,5,
+ucm_27,2,UCM_1532.jpg,a house with plants surrounded and a road beside is in the sparse residential area.,1,1,5,wrong scene
+ucm_27,3,UCM_1532.jpg,it is a parking lot with many cars parked neatly and many parking spots are free,5,5,5,
+ucm_27,4,UCM_1532.jpg,lots of cars parked in lines with some free parking spots in the parking lot person with some parking spots in the parking lot,5,4,3,hallucination; repeat
+ucm_27,5,UCM_1532.jpg,lots of cars parked in lines in the parking lot.,5,5,5,
+ucm_28,0,UCM_1228.jpg,a medium residential area with a road goes through this area and a road goes through this area,5,5,3,repeat
+ucm_28,1,UCM_1228.jpg,a medium residential area with houses arranged neatly and a road goes through this area a few lines are on the ground,5,4,4,unsupported detail
+ucm_28,2,UCM_1228.jpg,this is a medium residential area with a road goes through this area.,5,5,4,
+ucm_28,3,UCM_1228.jpg,this is a medium residential area with a swimming pool in the middle of the area,5,5,5,
+ucm_28,4,UCM_1228.jpg,an aerial view of a neighborhood in the city,5,5,5,
+ucm_28,5,UCM_1228.jpg,it is a straight runway with some white mark lines on it.,1,1,5,wrong scene
+ucm_29,0,UCM_2049.jpg,a medium residential area with a road goes through this area and some cars are on the roads,3,5,4,
+ucm_29,1,UCM_2049.jpg,there is a small tennis court and surrounded by some plants and a road beside,5,5,4,
+ucm_29,2,UCM_2049.jpg,there are lots of dark green plants in the dense forest.,1,1,5,wrong scene
+ucm_29,3,UCM_2049.jpg,there is a tennis court surrounded by some trees and some cars parked beside.,5,5,5,
+ucm_29,4,UCM_2049.jpg,an aerial view of a parking lot with lots of parked cars,4,5,5,
+ucm_29,5,UCM_2049.jpg,it is a medium residential area with many houses arranged neatly and a road goes through the medium residential area and a road goes through the medium residential,3,5,2,repeat; truncated
+ucm_30,0,UCM_1797.jpg,it is a straight runway with some white mark lines on it,5,5,5,
+ucm_30,1,UCM_1797.jpg,it is a straight runway with some white mark lines on it.,5,5,5,
+ucm_30,2,UCM_1797.jpg,it is a straight runway with some white mark lines on it it is a straight runway with some white mark lines on it,5,5,3,repeat
+ucm_30,3,UCM_1797.jpg,it is a straight runway with some white mark lines on it it is a straight runway with some white mark lines on it it is a straight,5,5,2,repeat; truncated
+ucm_30,4,UCM_1797.jpg,an overhead view of a road with yellow lines,2,1,5,category wrong
+ucm_30,5,UCM_1797.jpg,an overpass with a road go across another roads diagonally with some cars on the roads.,1,1,4,wrong scene; hallucination
+ucm_31,0,UCM_765.jpg,there are lots of dark green trees in the dense forest,5,5,5,
+ucm_31,1,UCM_765.jpg,an aerial view of a forest,5,5,5,
+ucm_31,2,UCM_765.jpg,a part of a golf course with green turfs and some bunkers and a trail goes through the turfs,1,1,5,wrong scene
+ucm_31,3,UCM_765.jpg,lots of green plants flourish on both banks of the river.,1,1,5,wrong scene
+ucm_31,4,UCM_765.jpg,this is a dense forest with lots of green plants and a road goes through the dense forest on the road goes through the dense forest on the,5,4,2,hallucination; repeat; truncated
+ucm_31,5,UCM_765.jpg,there are lots of dark green trees in the dense forest.,5,5,5,
+ucm_32,0,UCM_285.jpg,an intersection with two roads vertical to each other.,1,1,5,wrong scene
+ucm_32,1,UCM_285.jpg,it is a small baseball diamond with sand and sand and sand and sand and sand and sand and sand and sand and sand and sand and sand,5,5,1,repeat
+ucm_32,2,UCM_285.jpg,an aerial view of a baseball field,5,5,5,
+ucm_32,3,UCM_285.jpg,it is a small baseball diamond with sand and grass.,5,5,5,
+ucm_32,4,UCM_285.jpg,it is a small baseball diamond with sand and grass,5,5,5,
+ucm_32,5,UCM_285.jpg,it is a small baseball diamond with sand and sand in the baseball diamond compose of manicured lawns and some cars parked nearby,5,4,3,repeat; unsupported detail
+ucm_33,0,UCM_1731.jpg,an aerial view of a highway with cars driving on it,1,1,5,wrong scene; hallucination
+ucm_33,1,UCM_1731.jpg,it is a straight runway with some white mark lines on it.,5,5,5,
+ucm_33,2,UCM_1731.jpg,it is a straight runway with some white mark lines on it,5,5,5,
+ucm_33,3,UCM_1731.jpg,a hexagonal bridge over a river with plants on the banks.,1,1,5,wrong scene
+ucm_33,4,UCM_1731.jpg,there are two straight freeways closed to each other with some cars on the roads with some plants beside them person is on the road with some,1,1,2,wrong scene; hallucination; truncated
+ucm_33,5,UCM_1731.jpg,it is a straight runway with some white mark lines on it,5,5,5,
+ucm_34,0,UCM_440.jpg,there are some buildings with orange roofs.,5,5,5,
+ucm_34,1,UCM_440.jpg,there are lots of houses arranged neatly and some roads go through this area and some roads go through this area and some roads go through this area,2,2,2,category wrong; repeat
+ucm_34,2,UCM_440.jpg,an aerial view of a city with many houses,2,2,5,category wrong
+ucm_34,3,UCM_440.jpg,it is a piece of farmland.,1,1,5,wrong scene
+ucm_34,4,UCM_440.jpg,a medium residential area with a road goes through this area and some houses are surrounded by trees and a road goes through this area,2,2,3,category wrong; repeat
+ucm_34,5,UCM_440.jpg,there are some buildings with orange roofs and some plants arround them,5,5,4,
+ucm_35,0,UCM_1369.jpg,many mobile homes are closed to each other in the mobile home park.,5,5,4,
+ucm_35,1,UCM_1369.jpg,lots of mobile homes are closed to each other in the mobile home park and some roads go through this area and some roads go through this area,5,5,3,repeat
+ucm_35,2,UCM_1369.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through the mobile home park in the mobile home park,5,5,3,repeat
+ucm_35,3,UCM_1369.jpg,an aerial view of a residential area,4,5,5,
+ucm_35,4,UCM_1369.jpg,a white airplane is stopped at the airport.,1,1,5,wrong scene
+ucm_35,5,UCM_1369.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area,5,5,5,
+ucm_36,0,UCM_845.jpg,there are two straight freeways closed to each other with some cars on the roads,5,5,4,
+ucm_36,1,UCM_845.jpg,it is a straight runway with some white mark lines and a few cars on the runway,1,1,5,wrong scene
+ucm_36,2,UCM_845.jpg,many boats docked neatly at the harbor and the water is deep blue.,1,1,5,wrong scene
+ucm_36,3,UCM_845.jpg,two straight freeways closed to each other with some cars on the roads.,5,5,4,
+ucm_36,4,UCM_845.jpg,it is a straight runway with some cars on the roads diagonally with some cars on the roads diagonally with some cars on the roads diagonal,1,1,2,wrong scene; repeat; truncated
+ucm_36,5,UCM_845.jpg,a large group of people standing on top of a building,1,1,5,wrong scene
+ucm_37,0,UCM_142.jpg,there is a piece of cropland with a piece of cropland and a piece of cropland with a piece of cropland with a piece,1,1,2,wrong scene; repeat; truncated
+ucm_37,1,UCM_142.jpg,an aerial view of a green field with a plane in the background,4,3,5,position/count wrong
+ucm_37,2,UCM_142.jpg,two white airplanes are stopped at the airport.,5,5,5,
+ucm_37,3,UCM_142.jpg,two white airplanes are stopped at the airport with some luggage cars beside it,5,5,5,
+ucm_37,4,UCM_142.jpg,it is a part of a golf course with green turfs and some bunkers and a trail goes through the turfs,1,1,5,wrong scene
+ucm_37,5,UCM_142.jpg,it is a small baseball diamond with sand and grass.,1,1,5,wrong scene
+ucm_38,0,UCM_725.jpg,there are some withered trees in the forest.,5,5,5,
+ucm_38,1,UCM_725.jpg,an aerial view of a field with trees in the background,2,2,5,category/position wrong
+ucm_38,2,UCM_725.jpg,this is a forest with green and grey plants in the shadow,5,5,5,
+ucm_38,3,UCM_725.jpg,it is a small baseball diamond with sand and grass.,1,1,5,wrong scene
+ucm_38,4,UCM_725.jpg,it is a dense forest with lots of dark green plants and some grey trees in the shadow is a dense forest with lots of dark green plants,5,5,3,repeat
+ucm_38,5,UCM_725.jpg,it is a dense forest with lots of dark green plants on both banks of the river it is a dense forest with lots of plants on both,4,3,2,hallucination; repeat; truncated
+ucm_39,0,UCM_635.jpg,an aerial view of houses in the desert,5,5,5,
+ucm_39,1,UCM_635.jpg,it is a dense residential area with lots of houses arranged in lines and a road goes through them,5,5,5,
+ucm_39,2,UCM_635.jpg,it is a straight runway with some mark lines on it.,1,1,5,wrong scene
+ucm_39,3,UCM_635.jpg,lots of mobile homes are closed to each other and some roads go through this area and some roads go through this area and some roads go through,5,5,2,repeat; truncated
+ucm_39,4,UCM_635.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area a medium residential area,5,5,4,
+ucm_39,5,UCM_635.jpg,it is a dense residential area with lots of houses arranged neatly.,5,5,5,
+ucm_40,0,UCM_424.jpg,many houses arranged neatly surrounded by verdant trees in the medium residential area.,1,1,5,wrong scene
+ucm_40,1,UCM_424.jpg,there are some cars on the road and some buildings beside them,5,5,5,
+ucm_40,2,UCM_424.jpg,an aerial view of a city with many buildings,4,4,5,
+ucm_40,3,UCM_424.jpg,a storage tank is on the lawn and some buildings beside the lawn and some buildings beside the lawn and some cars beside the lawn,2,2,2,hallucination; repeat
+ucm_40,4,UCM_424.jpg,there are some cars parked beside the buildings.,5,5,5,
+ucm_40,5,UCM_424.jpg,there are some buildings with grey roofs and a car parked on the road in the sparse residential area,4,4,5,category imprecise
+ucm_41,0,UCM_556.jpg,lots of plants scattered on the ground..,5,5,4,
+ucm_41,1,UCM_556.jpg,an intersection with some houses and plants at the corners.,1,1,5,wrong scene
+ucm_41,2,UCM_556.jpg,lots of plants scattered in the loess ground in the loess park and the loess ground is the loess ground,5,5,3,repeat
+ucm_41,3,UCM_556.jpg,a black and white spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec spec,1,1,1,unrelated; severe repeat
+ucm_41,4,UCM_556.jpg,there are some grey plants scattered on the ground and some plants scattered on the ground and some plants scattered on the ground and some plants scattered on,5,5,2,repeat; truncated
+ucm_41,5,UCM_556.jpg,some grey plants are scattered in the loess ground the area,5,5,4,
+ucm_42,0,UCM_2011.jpg,there are two tennis courts arranged neatly on the lawn and surrounded by some withered plants,5,4,5,ground cover imprecise
+ucm_42,1,UCM_2011.jpg,there are two tennis courts arranged neatly and surrounded by some withered plants.,5,5,5,
+ucm_42,2,UCM_2011.jpg,many boats docked neatly at the harbor and the water is deep blue.,1,1,5,wrong scene
+ucm_42,3,UCM_2011.jpg,the building is made of stone,1,1,5,hallucination
+ucm_42,4,UCM_2011.jpg,this is a old baseball diamond compose of a sand beach and sand beach and sand beach and sand beach and sand beach and sand beach and sand,1,1,1,wrong scene; severe repeat
+ucm_42,5,UCM_2011.jpg,this is a old baseball diamond with green turf and some trees in the background and some bunkers and trees in the background,1,1,4,wrong scene
+ucm_43,0,UCM_1390.jpg,many mobile homes arranged haphazardly in the mobile home park and some roads go through this area,5,5,5,
+ucm_43,1,UCM_1390.jpg,lots of cars parked in lines in the parking lot.,1,1,5,wrong scene
+ucm_43,2,UCM_1390.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area and some roads go through the mobile home park,5,3,3,arrangement wrong; repeat
+ucm_43,3,UCM_1390.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area & this is a medium residential area with a road,5,3,3,arrangement wrong; grammar; truncated
+ucm_43,4,UCM_1390.jpg,an aerial view of a neighborhood,4,5,5,
+ucm_43,5,UCM_1390.jpg,many mobile homes arranged haphazardly in the mobile home park and some roads go through this area.,5,5,5,
+ucm_44,0,UCM_1333.jpg,many mobile homes arranged haphazardly in the mobile home park and some roads go through this area,5,5,5,
+ucm_44,1,UCM_1333.jpg,there are three tennis courts arranged neatly and surrounded by some trees.,1,1,5,wrong scene
+ucm_44,2,UCM_1333.jpg,lots of mobile homes are closed to each other in the mobile home park and some roads go through this area and some roads go through this area,5,5,3,repeat
+ucm_44,3,UCM_1333.jpg,many mobile homes arranged haphazardly in the mobile home park and some roads go through this area.,5,5,5,
+ucm_44,4,UCM_1333.jpg,an aerial view of houses in a neighborhood,5,5,5,
+ucm_44,5,UCM_1333.jpg,lots of mobile homes are closed to each other and some roads go through this area and some roads go through this area with some cars on the,5,5,3,repeat; truncated
+ucm_45,0,UCM_184.jpg,a white airplane is stopped at the airport with some white airplanes are stopped at the airport the white airplane is stopped at the airport,5,4,2,count imprecise; repeat
+ucm_45,1,UCM_184.jpg,it is a straight runway with some white mark lines on it and a red arrow on the mark,2,1,5,wrong scene; hallucination
+ucm_45,2,UCM_184.jpg,three airplanes are stopped at the airport with some luggage cars beside them,5,5,5,
+ucm_45,3,UCM_184.jpg,there are three airplanes stopped at the airport.,5,5,5,
+ucm_45,4,UCM_184.jpg,it is a small baseball diamond with sand and grass.,1,1,5,wrong scene
+ucm_45,5,UCM_184.jpg,an aerial view of a city with many buildings,1,1,5,wrong scene
+ucm_46,0,UCM_1631.jpg,some plants are withered while the others are healthy in the forest.,3,3,5,main scene omitted
+ucm_46,1,UCM_1631.jpg,it is a river with plants wilted on both banks of the river and some roads on the other side,5,5,5,
+ucm_46,2,UCM_1631.jpg,this is a old baseball diamond compose of sand and weeds in the sand beach sand beach and weeds in the sand beach beach sand beach sand beach,1,1,1,wrong scene; severe repeat
+ucm_46,3,UCM_1631.jpg,a part of a golf course with turfs and some bunkers and trees with a trail go through the turfs,1,1,4,wrong scene
+ucm_46,4,UCM_1631.jpg,lots of green and grey trees in the forest.,3,3,5,main scene omitted
+ucm_46,5,UCM_1631.jpg,an aerial view of a field with trees in the background,1,1,5,wrong scene
+ucm_47,0,UCM_1528.jpg,it is a parking lot with many cars densely arranged and only a few parking spots are free,5,5,5,
+ucm_47,1,UCM_1528.jpg,lots of cars parked in lines in the parking lot with many free parking spots in the parking lot a large parking lot is filled up with many,5,3,3,availability wrong; repeat; truncated
+ucm_47,2,UCM_1528.jpg,lots of cars parked in lines in the parking lot in the parking lot is a parking lot with lots of cars parked in lines in the parking,5,5,2,repeat; truncated
+ucm_47,3,UCM_1528.jpg,an aerial view of cars parked in a parking lot,5,5,5,
+ucm_47,4,UCM_1528.jpg,lots of cars parked in lines in the parking lot.,5,5,5,
+ucm_47,5,UCM_1528.jpg,an intersection with some houses and plants at the corners.,1,1,5,wrong scene
+ucm_48,0,UCM_1313.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area person with a car parked at the roadside,5,4,4,hallucination
+ucm_48,1,UCM_1313.jpg,an aerial view of houses in the desert,5,5,5,
+ucm_48,2,UCM_1313.jpg,an intersection with some houses and plants at the corners.,2,2,5,category wrong
+ucm_48,3,UCM_1313.jpg,many mobile homes arranged in lines in the mobile home park and some roads go through this area,5,5,5,
+ucm_48,4,UCM_1313.jpg,many mobile homes arranged in lines in the mobile home park.,5,5,5,
+ucm_48,5,UCM_1313.jpg,lots of mobile homes arranged in lines in the mobile home park and some roads go through this area in the mobile home park and roads go through,5,5,3,repeat; truncated
+ucm_49,0,UCM_146.jpg,solar panels in a field,1,1,5,wrong scene
+ucm_49,1,UCM_146.jpg,two white airplanes are stopped at the airport and the ground is dark,4,3,5,count wrong
+ucm_49,2,UCM_146.jpg,there is a piece of cropland with a piece of cropland with a piece of cropland with a piece of cropland with a piece,1,1,2,wrong scene; repeat; truncated
+ucm_49,3,UCM_146.jpg,this is a medium residential area with a road goes through this area.,1,1,4,wrong scene
+ucm_49,4,UCM_146.jpg,there are three airplanes at the airport.,5,5,5,
+ucm_49,5,UCM_146.jpg,it is a piece of cropland with some plants and plants on the ground and some plants scattered on the ground a,1,1,3,wrong scene; repeat; truncated
+ucm_50,0,UCM_732.jpg,there is a piece of farmland.,1,1,5,wrong scene
+ucm_50,1,UCM_732.jpg,this is a dense forest with lots of green and grey plants in the dense forest with lots of green and grey plants in the dense forest with,5,5,2,repeat; truncated
+ucm_50,2,UCM_732.jpg,lots of green and grey trees in the forest.,5,5,5,
+ucm_50,3,UCM_732.jpg,this is a forest with green and grey plants in the shadow,5,5,5,
+ucm_50,4,UCM_732.jpg,a plane flying over a forest filled with trees,2,1,5,hallucination
+ucm_50,5,UCM_732.jpg,this is a dense forest with lots of dark green plants and some roads go through this area,5,4,5,hallucination

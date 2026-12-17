@@ -1,0 +1,92 @@
+{
+  "zero-shot": {
+    "beam3": {
+      "n": 100,
+      "beams": 3,
+      "seconds": 4.58,
+      "ms_per_image": 45.8,
+      "img_per_s": 21.84,
+      "peak_gb": 2.03
+    },
+    "beam1": {
+      "n": 100,
+      "beams": 1,
+      "seconds": 2.69,
+      "ms_per_image": 26.9,
+      "img_per_s": 37.18,
+      "peak_gb": 1.29
+    }
+  },
+  "full": {
+    "beam3": {
+      "n": 100,
+      "beams": 3,
+      "seconds": 4.95,
+      "ms_per_image": 49.5,
+      "img_per_s": 20.19,
+      "peak_gb": 2.02
+    },
+    "beam1": {
+      "n": 100,
+      "beams": 1,
+      "seconds": 2.98,
+      "ms_per_image": 29.8,
+      "img_per_s": 33.61,
+      "peak_gb": 1.29
+    }
+  },
+  "lora_ABCD": {
+    "beam3": {
+      "n": 100,
+      "beams": 3,
+      "seconds": 8.04,
+      "ms_per_image": 80.4,
+      "img_per_s": 12.44,
+      "peak_gb": 2.06
+    },
+    "beam1": {
+      "n": 100,
+      "beams": 1,
+      "seconds": 4.95,
+      "ms_per_image": 49.5,
+      "img_per_s": 20.22,
+      "peak_gb": 1.31
+    }
+  },
+  "lora_merged": {
+    "beam3": {
+      "n": 100,
+      "beams": 3,
+      "seconds": 5.29,
+      "ms_per_image": 52.9,
+      "img_per_s": 18.89,
+      "peak_gb": 2.03
+    },
+    "beam1": {
+      "n": 100,
+      "beams": 1,
+      "seconds": 2.99,
+      "ms_per_image": 29.9,
+      "img_per_s": 33.5,
+      "peak_gb": 1.29
+    }
+  },
+  "linear": {
+    "beam3": {
+      "n": 100,
+      "beams": 3,
+      "seconds": 6.08,
+      "ms_per_image": 60.8,
+      "img_per_s": 16.44,
+      "peak_gb": 2.04
+    },
+    "beam1": {
+      "n": 100,
+      "beams": 1,
+      "seconds": 3.73,
+      "ms_per_image": 37.3,
+      "img_per_s": 26.84,
+      "peak_gb": 1.29
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "ucm_full": {
+    "n_seeds": 3,
+    "trainable_M": 224.0,
+    "pct": 100.0,
+    "ckpt_MB": 895.9,
+    "peak_gb": 5.43,
+    "s_per_epoch": 54.0,
+    "train_min": 13.5
+  },
+  "ucm_lora": {
+    "n_seeds": 3,
+    "trainable_M": 5.9,
+    "pct": 2.566,
+    "ckpt_MB": 23.6,
+    "peak_gb": 3.09,
+    "s_per_epoch": 46.9,
+    "train_min": 11.7
+  },
+  "ucm_linear": {
+    "n_seeds": 3,
+    "trainable_M": 0.62,
+    "pct": 0.276,
+    "ckpt_MB": 895.9,
+    "peak_gb": 1.55,
+    "s_per_epoch": 18.1,
+    "train_min": 4.5
+  },
+  "sydney_full": {
+    "n_seeds": 3,
+    "trainable_M": 224.0,
+    "pct": 100.0,
+    "ckpt_MB": 895.9,
+    "peak_gb": 5.43,
+    "s_per_epoch": 12.4,
+    "train_min": 3.1
+  },
+  "sydney_lora": {
+    "n_seeds": 3,
+    "trainable_M": 5.9,
+    "pct": 2.566,
+    "ckpt_MB": 23.6,
+    "peak_gb": 3.09,
+    "s_per_epoch": 14.4,
+    "train_min": 3.6
+  },
+  "sydney_linear": {
+    "n_seeds": 3,
+    "trainable_M": 0.62,
+    "pct": 0.276,
+    "ckpt_MB": 895.9,
+    "peak_gb": 1.55,
+    "s_per_epoch": 5.8,
+    "train_min": 1.5
+  },
+  "rsicd_full": {
+    "n_seeds": 3,
+    "trainable_M": 224.0,
+    "pct": 100.0,
+    "ckpt_MB": 895.9,
+    "peak_gb": 5.43,
+    "s_per_epoch": 207.8,
+    "train_min": 51.9
+  },
+  "rsicd_lora": {
+    "n_seeds": 3,
+    "trainable_M": 5.9,
+    "pct": 2.566,
+    "ckpt_MB": 23.6,
+    "peak_gb": 3.09,
+    "s_per_epoch": 258.1,
+    "train_min": 64.5
+  },
+  "rsicd_linear": {
+    "n_seeds": 3,
+    "trainable_M": 0.62,
+    "pct": 0.276,
+    "ckpt_MB": 895.9,
+    "peak_gb": 1.55,
+    "s_per_epoch": 95.0,
+    "train_min": 23.7
+  }
+}

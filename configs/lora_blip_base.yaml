@@ -1,0 +1,28 @@
+model:
+  backbone: Salesforce/blip-image-captioning-base
+  image_size: 256
+  max_text_len: 40
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  # confirmed against named_modules() in E0
+  targets: [query, key, value, output.dense]
+
+train:
+  epochs: 15
+  batch_size: 8
+  grad_accum: 4
+  lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  amp: true
+  seed: 42
+  early_stop_patience: 3
+
+eval:
+  beam_size: 3
+  length_penalty: 1.0
+  repetition_penalty: 1.2
+  split_seed: 42

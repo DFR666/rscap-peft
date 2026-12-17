@@ -1,0 +1,71 @@
+{
+  "spearman": {
+    "clip_vs_len": 0.0216,
+    "clip_vs_rep2": -0.0924,
+    "content_vs_len": 0.0391,
+    "content_vs_rep2": 0.0178,
+    "clip_vs_content": 0.462,
+    "clip_vs_fluency": 0.0608
+  },
+  "partial_spearman_clip_content_given_len_rep2": 0.3994,
+  "partial_spearman_clip_content_given_len": 0.3999,
+  "partial_spearman_clip_fluency_given_len": 0.0277,
+  "buckets": {
+    "short (<10)": {
+      "n": 59,
+      "clip_mean": 0.693,
+      "content_mean": 3.398,
+      "spearman_clip_content": 0.4957
+    },
+    "medium (10-14)": {
+      "n": 100,
+      "clip_mean": 0.6798,
+      "content_mean": 3.315,
+      "spearman_clip_content": 0.5442
+    },
+    "long (>=14)": {
+      "n": 141,
+      "clip_mean": 0.7027,
+      "content_mean": 3.741,
+      "spearman_clip_content": 0.3608
+    }
+  },
+  "per_system": {
+    "zero-shot": {
+      "len": 9.24,
+      "rep2": 0.0196,
+      "content": 3.22,
+      "clip": 0.7497
+    },
+    "linear": {
+      "len": 25.42,
+      "rep2": 0.3636,
+      "content": 3.74,
+      "clip": 0.6906
+    },
+    "lora_AB": {
+      "len": 22.64,
+      "rep2": 0.1117,
+      "content": 3.26,
+      "clip": 0.6947
+    },
+    "lora_ABCD": {
+      "len": 14.74,
+      "rep2": 0.0012,
+      "content": 4.82,
+      "clip": 0.7268
+    },
+    "full": {
+      "len": 10.88,
+      "rep2": 0.0,
+      "content": 4.95,
+      "clip": 0.7268
+    },
+    "neg_mismatch": {
+      "len": 10.72,
+      "rep2": 0.0,
+      "content": 1.2,
+      "clip": 0.5701
+    }
+  }
+}

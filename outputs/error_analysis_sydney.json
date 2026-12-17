@@ -1,0 +1,451 @@
+{
+  "data": "sydney",
+  "n_images": 58,
+  "systems": {
+    "zero-shot": {
+      "n": 58,
+      "unique_ratio": 0.5517,
+      "template3_share": 0.5,
+      "top_templates": [
+        {
+          "caption": "an aerial view of a city with many buildings",
+          "count": 12
+        },
+        {
+          "caption": "an aerial view of a city",
+          "count": 10
+        },
+        {
+          "caption": "an aerial view of a city with lots of buildings",
+          "count": 4
+        },
+        {
+          "caption": "an aerial view of a small town",
+          "count": 3
+        },
+        {
+          "caption": "an aerial view of a building site",
+          "count": 2
+        }
+      ],
+      "len_mean": 8.38,
+      "len_median": 9.0,
+      "len_max": 12,
+      "rep2_share": 0.0054,
+      "rep3_share": 0.0,
+      "max_rep2": 2,
+      "token_precision": 0.3515,
+      "token_recall": 0.1408,
+      "token_f1": 0.198,
+      "cider_mean": 0.0672,
+      "cider_median": 0.0123,
+      "cider_p10": 0.0011,
+      "cider_p25": 0.0041,
+      "cider_p75": 0.1196,
+      "cider_p90": 0.2104,
+      "cider_lt0.5_share": 0.9828,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 1,
+          "cider_mean": 0.0049
+        },
+        "medium(10-13)": {
+          "n": 18,
+          "cider_mean": 0.1415
+        },
+        "long(>=13)": {
+          "n": 39,
+          "cider_mean": 0.0345
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.1552,
+        "pred": 0.0172
+      },
+      "colors": {
+        "ref_mentions": 0.6207,
+        "coverage_given_ref": 0.1111,
+        "pred_mentions": 0.069,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      },
+      "numbers": {
+        "ref_mentions": 0.7759,
+        "coverage_given_ref": 0.4889,
+        "pred_mentions": 0.3793,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      },
+      "spatial": {
+        "ref_mentions": 0.6034,
+        "coverage_given_ref": 0.0571,
+        "pred_mentions": 0.0517,
+        "precision_given_pred": 0.6667,
+        "pred_only": 0.0172
+      },
+      "scene": {
+        "ref_mentions": 0.9655,
+        "coverage_given_ref": 0.6607,
+        "pred_mentions": 0.6724,
+        "precision_given_pred": 0.9487,
+        "pred_only": 0.0345
+      }
+    },
+    "full_s42": {
+      "n": 58,
+      "unique_ratio": 0.3793,
+      "template3_share": 0.6897,
+      "top_templates": [
+        {
+          "caption": "a residential area with many houses arranged neatly and divided into rectangles by some roads.",
+          "count": 21
+        },
+        {
+          "caption": "an industrial area with many white buildings and some roads go through this area.",
+          "count": 9
+        },
+        {
+          "caption": "this is a part of ocean with deep green water shining in the lower right corner.",
+          "count": 7
+        },
+        {
+          "caption": "a residential area with houses arranged neatly and some roads go through this area.",
+          "count": 3
+        },
+        {
+          "caption": "two white airplanes parked on the airport with some marking lines on it while some lawns beside.",
+          "count": 1
+        }
+      ],
+      "len_mean": 16.09,
+      "len_median": 16.0,
+      "len_max": 22,
+      "rep2_share": 0.0049,
+      "rep3_share": 0.0,
+      "max_rep2": 2,
+      "token_precision": 0.711,
+      "token_recall": 0.5378,
+      "token_f1": 0.6055,
+      "cider_mean": 1.8666,
+      "cider_median": 1.5608,
+      "cider_p10": 0.461,
+      "cider_p25": 0.6753,
+      "cider_p75": 2.1566,
+      "cider_p90": 4.2982,
+      "cider_lt0.5_share": 0.1379,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 1,
+          "cider_mean": 0.5077
+        },
+        "medium(10-13)": {
+          "n": 18,
+          "cider_mean": 1.4539
+        },
+        "long(>=13)": {
+          "n": 39,
+          "cider_mean": 2.092
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.1552,
+        "pred": 0.1897
+      },
+      "colors": {
+        "ref_mentions": 0.6207,
+        "coverage_given_ref": 0.7778,
+        "pred_mentions": 0.5345,
+        "precision_given_pred": 0.9032,
+        "pred_only": 0.0517
+      },
+      "numbers": {
+        "ref_mentions": 0.7759,
+        "coverage_given_ref": 1.0,
+        "pred_mentions": 0.8103,
+        "precision_given_pred": 0.9574,
+        "pred_only": 0.0345
+      },
+      "spatial": {
+        "ref_mentions": 0.6034,
+        "coverage_given_ref": 0.2286,
+        "pred_mentions": 0.2931,
+        "precision_given_pred": 0.4706,
+        "pred_only": 0.1552
+      },
+      "scene": {
+        "ref_mentions": 0.9655,
+        "coverage_given_ref": 0.9464,
+        "pred_mentions": 0.9483,
+        "precision_given_pred": 0.9636,
+        "pred_only": 0.0345
+      }
+    },
+    "lora_ABCD_s42": {
+      "n": 58,
+      "unique_ratio": 0.431,
+      "template3_share": 0.6379,
+      "top_templates": [
+        {
+          "caption": "a residential area with many houses arranged neatly and divided into rectangles by some roadsssee",
+          "count": 14
+        },
+        {
+          "caption": "a residential area with houses arranged neatly and divided into rectangles by some roads person",
+          "count": 8
+        },
+        {
+          "caption": "an industrial area with many white buildings and some roads go through this area person",
+          "count": 8
+        },
+        {
+          "caption": "this is a part of ocean with deep green water shining the ocean person ' s back person ' s back _ _ _ _ _ _ _",
+          "count": 4
+        },
+        {
+          "caption": "this is a part of ocean with deep green sparkling water",
+          "count": 3
+        }
+      ],
+      "len_mean": 16.76,
+      "len_median": 15.0,
+      "len_max": 28,
+      "rep2_share": 0.0296,
+      "rep3_share": 0.0213,
+      "max_rep2": 6,
+      "token_precision": 0.6741,
+      "token_recall": 0.4908,
+      "token_f1": 0.5622,
+      "cider_mean": 1.5969,
+      "cider_median": 1.2446,
+      "cider_p10": 0.0338,
+      "cider_p25": 0.3608,
+      "cider_p75": 3.0524,
+      "cider_p90": 4.0709,
+      "cider_lt0.5_share": 0.3793,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 1,
+          "cider_mean": 0.4303
+        },
+        "medium(10-13)": {
+          "n": 18,
+          "cider_mean": 1.4227
+        },
+        "long(>=13)": {
+          "n": 39,
+          "cider_mean": 1.7072
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.1552,
+        "pred": 0.1897
+      },
+      "colors": {
+        "ref_mentions": 0.6207,
+        "coverage_given_ref": 0.7778,
+        "pred_mentions": 0.5172,
+        "precision_given_pred": 0.9333,
+        "pred_only": 0.0345
+      },
+      "numbers": {
+        "ref_mentions": 0.7759,
+        "coverage_given_ref": 1.0,
+        "pred_mentions": 0.8276,
+        "precision_given_pred": 0.9375,
+        "pred_only": 0.0517
+      },
+      "spatial": {
+        "ref_mentions": 0.6034,
+        "coverage_given_ref": 0.1714,
+        "pred_mentions": 0.1552,
+        "precision_given_pred": 0.6667,
+        "pred_only": 0.0517
+      },
+      "scene": {
+        "ref_mentions": 0.9655,
+        "coverage_given_ref": 0.9821,
+        "pred_mentions": 0.9483,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      }
+    },
+    "lora_AB_s42": {
+      "n": 58,
+      "unique_ratio": 0.8276,
+      "template3_share": 0.069,
+      "top_templates": [
+        {
+          "caption": "a residential area with many houses arranged neatly and some roads go through this area while some plants on the roadside",
+          "count": 4
+        },
+        {
+          "caption": "a residential area with many houses arranged neatly and some roads go through this area go through this area densely",
+          "count": 2
+        },
+        {
+          "caption": "a residential area with many houses arranged neatly and some roads go through this area |",
+          "count": 2
+        },
+        {
+          "caption": "a residential area with many houses arranged neatly and some roads go through this area residential area",
+          "count": 2
+        },
+        {
+          "caption": "a residential area with houses arranged neatly and some roads go through this area |",
+          "count": 2
+        }
+      ],
+      "len_mean": 21.19,
+      "len_median": 21.0,
+      "len_max": 28,
+      "rep2_share": 0.1215,
+      "rep3_share": 0.0854,
+      "max_rep2": 3,
+      "token_precision": 0.682,
+      "token_recall": 0.5154,
+      "token_f1": 0.5803,
+      "cider_mean": 0.7161,
+      "cider_median": 0.5116,
+      "cider_p10": 0.0256,
+      "cider_p25": 0.1012,
+      "cider_p75": 0.9677,
+      "cider_p90": 1.5135,
+      "cider_lt0.5_share": 0.4828,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 1,
+          "cider_mean": 0.0012
+        },
+        "medium(10-13)": {
+          "n": 18,
+          "cider_mean": 0.7538
+        },
+        "long(>=13)": {
+          "n": 39,
+          "cider_mean": 0.717
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.1552,
+        "pred": 0.2586
+      },
+      "colors": {
+        "ref_mentions": 0.6207,
+        "coverage_given_ref": 0.5,
+        "pred_mentions": 0.3448,
+        "precision_given_pred": 0.9,
+        "pred_only": 0.0345
+      },
+      "numbers": {
+        "ref_mentions": 0.7759,
+        "coverage_given_ref": 1.0,
+        "pred_mentions": 0.8621,
+        "precision_given_pred": 0.9,
+        "pred_only": 0.0862
+      },
+      "spatial": {
+        "ref_mentions": 0.6034,
+        "coverage_given_ref": 0.2571,
+        "pred_mentions": 0.1897,
+        "precision_given_pred": 0.8182,
+        "pred_only": 0.0345
+      },
+      "scene": {
+        "ref_mentions": 0.9655,
+        "coverage_given_ref": 1.0,
+        "pred_mentions": 1.0,
+        "precision_given_pred": 0.9655,
+        "pred_only": 0.0345
+      }
+    },
+    "linear_s42": {
+      "n": 58,
+      "unique_ratio": 0.5,
+      "template3_share": 0.5517,
+      "top_templates": [
+        {
+          "caption": "a residential area with some houses and some roads",
+          "count": 11
+        },
+        {
+          "caption": "a residential area with many houses",
+          "count": 7
+        },
+        {
+          "caption": "a residential area with some houses and some trees",
+          "count": 6
+        },
+        {
+          "caption": "a residential area with some houses and some buildings",
+          "count": 5
+        },
+        {
+          "caption": "a dark green background with some white spots",
+          "count": 3
+        }
+      ],
+      "len_mean": 9.05,
+      "len_median": 9.0,
+      "len_max": 13,
+      "rep2_share": 0.0022,
+      "rep3_share": 0.0,
+      "max_rep2": 2,
+      "token_precision": 0.674,
+      "token_recall": 0.2573,
+      "token_f1": 0.3665,
+      "cider_mean": 0.3927,
+      "cider_median": 0.3301,
+      "cider_p10": 0.0601,
+      "cider_p25": 0.1628,
+      "cider_p75": 0.582,
+      "cider_p90": 0.8796,
+      "cider_lt0.5_share": 0.6897,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 1,
+          "cider_mean": 0.0004
+        },
+        "medium(10-13)": {
+          "n": 18,
+          "cider_mean": 0.354
+        },
+        "long(>=13)": {
+          "n": 39,
+          "cider_mean": 0.4207
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.1552,
+        "pred": 0.0172
+      },
+      "colors": {
+        "ref_mentions": 0.6207,
+        "coverage_given_ref": 0.3611,
+        "pred_mentions": 0.2414,
+        "precision_given_pred": 0.9286,
+        "pred_only": 0.0172
+      },
+      "numbers": {
+        "ref_mentions": 0.7759,
+        "coverage_given_ref": 1.0,
+        "pred_mentions": 1.0,
+        "precision_given_pred": 0.7759,
+        "pred_only": 0.2241
+      },
+      "spatial": {
+        "ref_mentions": 0.6034,
+        "coverage_given_ref": 0.0,
+        "pred_mentions": 0.0172,
+        "precision_given_pred": 0.0,
+        "pred_only": 0.0172
+      },
+      "scene": {
+        "ref_mentions": 0.9655,
+        "coverage_given_ref": 0.9464,
+        "pred_mentions": 0.9483,
+        "precision_given_pred": 0.9636,
+        "pred_only": 0.0345
+      }
+    }
+  }
+}

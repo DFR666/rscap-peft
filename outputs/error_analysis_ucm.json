@@ -1,0 +1,540 @@
+{
+  "data": "ucm",
+  "n_images": 210,
+  "systems": {
+    "zero-shot": {
+      "n": 210,
+      "unique_ratio": 0.619,
+      "template3_share": 0.3762,
+      "top_templates": [
+        {
+          "caption": "an aerial view of a parking lot",
+          "count": 13
+        },
+        {
+          "caption": "an aerial view of a city with many buildings",
+          "count": 9
+        },
+        {
+          "caption": "an aerial view of a neighborhood",
+          "count": 8
+        },
+        {
+          "caption": "an aerial view of houses in a neighborhood",
+          "count": 7
+        },
+        {
+          "caption": "an aerial view of a residential area",
+          "count": 6
+        }
+      ],
+      "len_mean": 9.13,
+      "len_median": 9.0,
+      "len_max": 30,
+      "rep2_share": 0.0158,
+      "rep3_share": 0.0102,
+      "max_rep2": 25,
+      "token_precision": 0.3133,
+      "token_recall": 0.1407,
+      "token_f1": 0.1898,
+      "cider_mean": 0.1364,
+      "cider_median": 0.0296,
+      "cider_p10": 0.0003,
+      "cider_p25": 0.0039,
+      "cider_p75": 0.2136,
+      "cider_p90": 0.3758,
+      "cider_lt0.5_share": 0.9333,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 49,
+          "cider_mean": 0.0851
+        },
+        "medium(10-13)": {
+          "n": 98,
+          "cider_mean": 0.16
+        },
+        "long(>=13)": {
+          "n": 63,
+          "cider_mean": 0.1394
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.0571,
+        "pred": 0.0286
+      },
+      "colors": {
+        "ref_mentions": 0.4381,
+        "coverage_given_ref": 0.087,
+        "pred_mentions": 0.0667,
+        "precision_given_pred": 0.5714,
+        "pred_only": 0.0286
+      },
+      "numbers": {
+        "ref_mentions": 0.8381,
+        "coverage_given_ref": 0.1591,
+        "pred_mentions": 0.1429,
+        "precision_given_pred": 0.9333,
+        "pred_only": 0.0095
+      },
+      "spatial": {
+        "ref_mentions": 0.3857,
+        "coverage_given_ref": 0.0494,
+        "pred_mentions": 0.0571,
+        "precision_given_pred": 0.3333,
+        "pred_only": 0.0381
+      },
+      "scene": {
+        "ref_mentions": 1.0,
+        "coverage_given_ref": 0.781,
+        "pred_mentions": 0.781,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      }
+    },
+    "full_s42": {
+      "n": 210,
+      "unique_ratio": 0.6143,
+      "template3_share": 0.4238,
+      "top_templates": [
+        {
+          "caption": "an intersection with some houses and plants at the corners.",
+          "count": 10
+        },
+        {
+          "caption": "an overpass with a road go across another roads diagonally with some cars on the roads.",
+          "count": 9
+        },
+        {
+          "caption": "it is a straight runway with some mark lines on it.",
+          "count": 6
+        },
+        {
+          "caption": "lots of plants scattered on the ground..",
+          "count": 6
+        },
+        {
+          "caption": "it is a small baseball diamond with sand and grass.",
+          "count": 5
+        }
+      ],
+      "len_mean": 12.51,
+      "len_median": 12.0,
+      "len_max": 27,
+      "rep2_share": 0.0037,
+      "rep3_share": 0.0036,
+      "max_rep2": 21,
+      "token_precision": 0.9225,
+      "token_recall": 0.5849,
+      "token_f1": 0.7077,
+      "cider_mean": 3.6353,
+      "cider_median": 3.5689,
+      "cider_p10": 1.1756,
+      "cider_p25": 2.55,
+      "cider_p75": 4.8922,
+      "cider_p90": 5.8145,
+      "cider_lt0.5_share": 0.0571,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 49,
+          "cider_mean": 3.9627
+        },
+        "medium(10-13)": {
+          "n": 98,
+          "cider_mean": 3.4323
+        },
+        "long(>=13)": {
+          "n": 63,
+          "cider_mean": 3.6965
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.0571,
+        "pred": 0.0333
+      },
+      "colors": {
+        "ref_mentions": 0.4381,
+        "coverage_given_ref": 0.5652,
+        "pred_mentions": 0.2619,
+        "precision_given_pred": 0.9455,
+        "pred_only": 0.0143
+      },
+      "numbers": {
+        "ref_mentions": 0.8381,
+        "coverage_given_ref": 0.8466,
+        "pred_mentions": 0.7286,
+        "precision_given_pred": 0.9739,
+        "pred_only": 0.019
+      },
+      "spatial": {
+        "ref_mentions": 0.3857,
+        "coverage_given_ref": 0.6543,
+        "pred_mentions": 0.2714,
+        "precision_given_pred": 0.9298,
+        "pred_only": 0.019
+      },
+      "scene": {
+        "ref_mentions": 1.0,
+        "coverage_given_ref": 0.9714,
+        "pred_mentions": 0.9714,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      }
+    },
+    "lora_ABCD_s42": {
+      "n": 210,
+      "unique_ratio": 0.5524,
+      "template3_share": 0.4571,
+      "top_templates": [
+        {
+          "caption": "it is a straight runway with some white mark lines on it",
+          "count": 10
+        },
+        {
+          "caption": "an intersection with some houses and plants at the corners",
+          "count": 10
+        },
+        {
+          "caption": "many mobile homes arranged in lines in the mobile home park and some roads go through this area",
+          "count": 9
+        },
+        {
+          "caption": "an overpass with a road go across another roads diagonally with some cars on the roads",
+          "count": 8
+        },
+        {
+          "caption": "a regular baseball diamond compose of manicured lawns and sand",
+          "count": 6
+        }
+      ],
+      "len_mean": 14.46,
+      "len_median": 15.0,
+      "len_max": 25,
+      "rep2_share": 0.0059,
+      "rep3_share": 0.0031,
+      "max_rep2": 2,
+      "token_precision": 0.8292,
+      "token_recall": 0.5766,
+      "token_f1": 0.6706,
+      "cider_mean": 2.8232,
+      "cider_median": 2.8463,
+      "cider_p10": 0.9303,
+      "cider_p25": 1.4508,
+      "cider_p75": 4.1225,
+      "cider_p90": 4.6845,
+      "cider_lt0.5_share": 0.0714,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 49,
+          "cider_mean": 2.6529
+        },
+        "medium(10-13)": {
+          "n": 98,
+          "cider_mean": 2.4712
+        },
+        "long(>=13)": {
+          "n": 63,
+          "cider_mean": 3.5032
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.0571,
+        "pred": 0.0762
+      },
+      "colors": {
+        "ref_mentions": 0.4381,
+        "coverage_given_ref": 0.6087,
+        "pred_mentions": 0.281,
+        "precision_given_pred": 0.9492,
+        "pred_only": 0.0143
+      },
+      "numbers": {
+        "ref_mentions": 0.8381,
+        "coverage_given_ref": 0.8636,
+        "pred_mentions": 0.7762,
+        "precision_given_pred": 0.9325,
+        "pred_only": 0.0524
+      },
+      "spatial": {
+        "ref_mentions": 0.3857,
+        "coverage_given_ref": 0.6543,
+        "pred_mentions": 0.3429,
+        "precision_given_pred": 0.7361,
+        "pred_only": 0.0905
+      },
+      "scene": {
+        "ref_mentions": 1.0,
+        "coverage_given_ref": 0.9667,
+        "pred_mentions": 0.9667,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      }
+    },
+    "lora_ABCD_lr5e-4": {
+      "n": 210,
+      "unique_ratio": 0.6667,
+      "template3_share": 0.319,
+      "top_templates": [
+        {
+          "caption": "lots of boats docked at the harbor and the boats are closed to each other the boats are closed to each other",
+          "count": 8
+        },
+        {
+          "caption": "a regular baseball diamond compose of manicured lawns and sand",
+          "count": 7
+        },
+        {
+          "caption": "lots of mobile homes are closed to each other and some roads go through this area",
+          "count": 7
+        },
+        {
+          "caption": "an intersection with two roads are not vertical to each other",
+          "count": 6
+        },
+        {
+          "caption": "an intersection with two roads vertical to each other",
+          "count": 6
+        }
+      ],
+      "len_mean": 15.07,
+      "len_median": 16.0,
+      "len_max": 27,
+      "rep2_share": 0.0266,
+      "rep3_share": 0.0196,
+      "max_rep2": 17,
+      "token_precision": 0.8103,
+      "token_recall": 0.5717,
+      "token_f1": 0.661,
+      "cider_mean": 2.5224,
+      "cider_median": 2.3743,
+      "cider_p10": 0.5071,
+      "cider_p25": 1.2564,
+      "cider_p75": 3.6321,
+      "cider_p90": 4.5772,
+      "cider_lt0.5_share": 0.1,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 49,
+          "cider_mean": 2.2191
+        },
+        "medium(10-13)": {
+          "n": 98,
+          "cider_mean": 2.4208
+        },
+        "long(>=13)": {
+          "n": 63,
+          "cider_mean": 2.9163
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.0571,
+        "pred": 0.0619
+      },
+      "colors": {
+        "ref_mentions": 0.4381,
+        "coverage_given_ref": 0.6304,
+        "pred_mentions": 0.3238,
+        "precision_given_pred": 0.8529,
+        "pred_only": 0.0476
+      },
+      "numbers": {
+        "ref_mentions": 0.8381,
+        "coverage_given_ref": 0.875,
+        "pred_mentions": 0.7857,
+        "precision_given_pred": 0.9333,
+        "pred_only": 0.0524
+      },
+      "spatial": {
+        "ref_mentions": 0.3857,
+        "coverage_given_ref": 0.7284,
+        "pred_mentions": 0.381,
+        "precision_given_pred": 0.7375,
+        "pred_only": 0.1
+      },
+      "scene": {
+        "ref_mentions": 1.0,
+        "coverage_given_ref": 0.9619,
+        "pred_mentions": 0.9619,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      }
+    },
+    "lora_AB_s42": {
+      "n": 210,
+      "unique_ratio": 0.819,
+      "template3_share": 0.1524,
+      "top_templates": [
+        {
+          "caption": "an overpass with a road go across another roads diagonally with some cars on the roads",
+          "count": 7
+        },
+        {
+          "caption": "lots of boats docked in lines at the harbor and the boats are closed to each other the boats are closed to each other",
+          "count": 6
+        },
+        {
+          "caption": "an overpass with a road go across another two roads diagonally with some cars on the roads",
+          "count": 5
+        },
+        {
+          "caption": "this is a part of a golf course with green turfs and some bunkers and trees with a trail goes through the turfs",
+          "count": 5
+        },
+        {
+          "caption": "lots of boats docked in lines at the harbor and the boats are closed to each other and the boats are closed to each other",
+          "count": 3
+        }
+      ],
+      "len_mean": 22.49,
+      "len_median": 23.0,
+      "len_max": 28,
+      "rep2_share": 0.101,
+      "rep3_share": 0.0685,
+      "max_rep2": 14,
+      "token_precision": 0.5803,
+      "token_recall": 0.4994,
+      "token_f1": 0.5274,
+      "cider_mean": 0.5033,
+      "cider_median": 0.1911,
+      "cider_p10": 0.0029,
+      "cider_p25": 0.0258,
+      "cider_p75": 0.6675,
+      "cider_p90": 1.3809,
+      "cider_lt0.5_share": 0.6857,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 49,
+          "cider_mean": 0.1435
+        },
+        "medium(10-13)": {
+          "n": 98,
+          "cider_mean": 0.3327
+        },
+        "long(>=13)": {
+          "n": 63,
+          "cider_mean": 1.0485
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.0571,
+        "pred": 0.1286
+      },
+      "colors": {
+        "ref_mentions": 0.4381,
+        "coverage_given_ref": 0.4783,
+        "pred_mentions": 0.2857,
+        "precision_given_pred": 0.7333,
+        "pred_only": 0.0762
+      },
+      "numbers": {
+        "ref_mentions": 0.8381,
+        "coverage_given_ref": 0.9091,
+        "pred_mentions": 0.8857,
+        "precision_given_pred": 0.8602,
+        "pred_only": 0.1238
+      },
+      "spatial": {
+        "ref_mentions": 0.3857,
+        "coverage_given_ref": 0.5926,
+        "pred_mentions": 0.3619,
+        "precision_given_pred": 0.6316,
+        "pred_only": 0.1333
+      },
+      "scene": {
+        "ref_mentions": 1.0,
+        "coverage_given_ref": 0.9952,
+        "pred_mentions": 0.9952,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      }
+    },
+    "linear_s42": {
+      "n": 210,
+      "unique_ratio": 0.7714,
+      "template3_share": 0.1905,
+      "top_templates": [
+        {
+          "caption": "this is a part of a golf course with green turfs and some bunkers and trees in the turfs are a piece of cropland",
+          "count": 9
+        },
+        {
+          "caption": "lots of mobile homes are closed to each other in the mobile home park and some roads go through this area and some roads go through this area",
+          "count": 6
+        },
+        {
+          "caption": "many mobile homes are closed to each other in the mobile home park and some roads go through this area and some roads go through the mobile home",
+          "count": 4
+        },
+        {
+          "caption": "it is a straight runway with some mark lines on it it is a straight runway with some mark lines on it it is a straight runway with",
+          "count": 3
+        },
+        {
+          "caption": "it is a dense residential area with lots of houses arranged neatly and a road goes through them",
+          "count": 3
+        }
+      ],
+      "len_mean": 25.75,
+      "len_median": 28.0,
+      "len_max": 30,
+      "rep2_share": 0.3496,
+      "rep3_share": 0.3067,
+      "max_rep2": 10,
+      "token_precision": 0.6766,
+      "token_recall": 0.4956,
+      "token_f1": 0.562,
+      "cider_mean": 0.3299,
+      "cider_median": 0.0554,
+      "cider_p10": 0.0004,
+      "cider_p25": 0.0107,
+      "cider_p75": 0.2422,
+      "cider_p90": 0.9872,
+      "cider_lt0.5_share": 0.8143,
+      "cider_by_ref_len": {
+        "short(<10)": {
+          "n": 49,
+          "cider_mean": 0.0366
+        },
+        "medium(10-13)": {
+          "n": 98,
+          "cider_mean": 0.3392
+        },
+        "long(>=13)": {
+          "n": 63,
+          "cider_mean": 0.5434
+        }
+      },
+      "spatial_phrase_share": {
+        "ref": 0.0571,
+        "pred": 0.0619
+      },
+      "colors": {
+        "ref_mentions": 0.4381,
+        "coverage_given_ref": 0.5326,
+        "pred_mentions": 0.2619,
+        "precision_given_pred": 0.8909,
+        "pred_only": 0.0286
+      },
+      "numbers": {
+        "ref_mentions": 0.8381,
+        "coverage_given_ref": 0.8068,
+        "pred_mentions": 0.7381,
+        "precision_given_pred": 0.9161,
+        "pred_only": 0.0619
+      },
+      "spatial": {
+        "ref_mentions": 0.3857,
+        "coverage_given_ref": 0.3951,
+        "pred_mentions": 0.2048,
+        "precision_given_pred": 0.7442,
+        "pred_only": 0.0524
+      },
+      "scene": {
+        "ref_mentions": 1.0,
+        "coverage_given_ref": 0.9571,
+        "pred_mentions": 0.9571,
+        "precision_given_pred": 1.0,
+        "pred_only": 0.0
+      }
+    }
+  }
+}
