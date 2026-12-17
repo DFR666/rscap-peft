@@ -1,7 +1,7 @@
 # B3 实验方案：小规模视觉-语言模型的遥感图像描述参数高效微调与无参考评估
 
-- 版本：v2.6（实验全部完成；写作材料齐备：DRAFT.md（含 Related Work/图件清单）、TABLES.md/.tex、CASES.md、references.bib、README、8 张图；run 产物路径痕迹已清理）
-- 日期：2026-12-15（v1.0 初稿；v1.1 G-1；v1.2/v1.3 E0 环境；v1.4 E0 完成；v1.5 E1 分词口径修订；v1.6 RSICD 官方标注重建；v1.7 早停修订；v1.8 E2 结论与 LoRA 超参修订；v1.9 RSICD 诊断与 E6 预试；v2.0 E3 网格与最终配置；v2.1 E6 人工评测与 G6 判定、E8/显著性/扰动提前工作；v2.2 E2 正式结论与 E5 结果；v2.3 E4 少样本与 E7 推理延迟；v2.4 E5b 目标域适配；v2.5 写作整理与 E6 扩展分析；v2.6 写作侧收尾）
+- 版本：v2.9（上传前核查：Word 稿补齐 Table 3/5/6/7 的 5 个缺失子表与表注（共 14 表）、修 "100%%" 笔误、表 5 列名与表注、修正 0.02–0.06→0.03–0.09、in-domain 基准与 bootstrap 口径、摘要 59–72%、分页 keepNext 19 页；GitHub 同步）
+- 日期：2026-12-15（v1.0 初稿；v1.1 G-1；v1.2/v1.3 E0 环境；v1.4 E0 完成；v1.5 E1 分词口径修订；v1.6 RSICD 官方标注重建；v1.7 早停修订；v1.8 E2 结论与 LoRA 超参修订；v1.9 RSICD 诊断与 E6 预试；v2.0 E3 网格与最终配置；v2.1 E6 人工评测与 G6 判定、E8/显著性/扰动提前工作；v2.2 E2 正式结论与 E5 结果；v2.3 E4 少样本与 E7 推理延迟；v2.4 E5b 目标域适配；v2.5 写作整理与 E6 扩展分析；v2.6 写作侧收尾；v2.7 预印本格式与引用核实；v2.8 Word 投稿稿与图件修正）
 - 选题：B3（来自 `output/research-explorer/.../research_exploration.md`；其余 10 个方向保留未动）
 - 条件约束：RTX 4060 Laptop 8GB；公开数据集；时间充足；目标中科院三/四区 SCI
 - 目标期刊（示例，以当年分区表为准）：Remote Sensing、IEEE JSTARS、IEEE GRSL、Sensors、Electronics
@@ -378,12 +378,15 @@ rscap-peft/
 - [x] E6：参考无关评估（含人工评测）（**v2.1 完成主体**：50 图盲评 300 候选 + 扰动 8 变体；G6 未通过 → 降级为辅助指标+偏差分析；论文叙事见 E6 节）
 - [x] E8：误差分析与案例（完成：三数据集误差画像 `outputs/error_analysis_*.json`、配对 bootstrap `significance_*.json`、定性案例 `output/paper/CASES.md`）
 - [x] E7：效率分析（完成：可训练参数/占比、checkpoint 大小 23.6 vs 895.9MB、峰值显存 5.43/3.09/1.55GB、s/epoch、训练时长、推理延迟 beam3/beam1 含 LoRA merge 前后；`outputs/efficiency.json` + `inference_bench.json`）
-- [~] 写作与投稿（初稿与材料齐备：DRAFT.md + TABLES.md/.tex + CASES.md + references.bib + 8 图 + README；待用户定目标期刊并排版）
+- [~] 写作与投稿（预印本格式完成（Research Square）：DRAFT.md 含 title page/Keywords/Declarations/References/Figure legends；references.bib 已按 arXiv 核实；GitHub 同步至 ad7e164；待上传预印本平台）
 
 ---
 
 ## 13. Changelog
 
+- **v2.9（2026-12-17）** 上传前核查：`parse_tables()` 只取每节首个表格块导致 Word 稿缺 Table 3 注、Table 5 的 E5b 子表、Table 6 的 Spearman/Kendall/扰动 3 个子表、Table 7 推理延迟子表 → 重写为顺序解析（14 表 + 7 条表注/小标题）；修 "100%%"→"100%"、Table 5 列名 "vs source in-domain" + seed-42 表注；正文修正：0.02–0.06→0.03–0.09、in-domain 口径与 85%/80% 说明、bootstrap 区分 3-seed 均值差与 seed-42 配对差、摘要 59–72% 替代 "most of the gap"、"statistically indistinguishable" 改 "within seed variance"、rater reliability 措辞、0.750/0.753 口径、"no early stopping" 矛盾表述、Sydney→RSICD 余量说明；新增 `fix_docx_pagination.py`（keepNext 22 段 / cantSplit 144 行）+ 行距/表距微调 → 19 页 5837 词 14 表 8 图，逐页目检通过。
+- **v2.8（2026-12-17）** Word 投稿稿：`output/paper/RSCap-PEFT_ResearchSquare_manuscript.docx`（A4 18 页 5534 词，9 表 8 图，页脚页码；构建 `make_docx_html.py` → convert_doc → `clean_docx_meta.py`）；图件重叠修正（e3_rank/e3_lr/perturb/train_curves）；`check_refs.py` 补 BLIP-2 引用，31↔31 一致；GitHub db6bf06。
+- **v2.7（2026-12-17）** Research Square 预印本格式：作者 Fengrui Dong（Shandong Agricultural University，通讯 2787840694@qq.com，ORCID 0009-0003-2466-3765）；16 条 arXiv 参考文献按 arxiv.org 核实重写；Sydney 613 vs 889 核实并写入正文/局限；DRAFT 重排为 title page/Abstract/Keywords/1–8 章节/Declarations/References/Figure legends/Tables/Supplementary；GitHub commit ad7e164。
 - **v2.6（2026-12-17）** 写作侧收尾：`references.bib`（31 条）、DRAFT Related Work + 4.2 实现细节 + Figures 章节、`TABLES.tex`（9 表 booktabs）、README 重写、222 个 run 产物绝对路径清理并冒烟验证；grep 核查无 AI 生成字样。
 - **v2.5（2026-12-17）** 写作/分析整理：`export_tables.py` → `output/paper/TABLES.md`（9 表）；`output/paper/DRAFT.md`（英文论文初稿）；`qualitative_cases.py` → `CASES.md`；E6 扩展：长度/重复偏差（偏相关 0.399、分层 0.50/0.54/0.36）与跨数据集系统级 meta（CLIPScore vs CIDEr Spearman UCM 0.427 / Sydney 0.855 / RSICD 0.927）。
 - **v2.4（2026-12-17）** E5b 目标域轻量适配（1 epoch LoRA 继续训练）：RSICD→UCM 迁移 0.341 → lr1e-3 **2.249**（恢复目标域内 LoRA 的 85%，目标 full 的 61%），UCM→RSICD 0.147 → 0.159（仅 27%）；lr1e-4 适配两组均变差（步数不足）→ 结论：轻量适配效果取决于目标域难度与步数。

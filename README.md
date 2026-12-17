@@ -102,13 +102,14 @@ scripts/e6_length_bias.py        E6 length/repetition bias
 scripts/e6_system_meta.py        E6 cross-dataset system-level meta-analysis
 scripts/compute_ref_free.py      CLIPScore / ReconRet for prediction files
 scripts/check_refs.py            in-text citations vs reference list consistency
-scripts/make_docx_html.py        manuscript -> HTML (title page, 9 tables, 8 figures)
+scripts/make_docx_html.py        manuscript -> HTML (title page, 14 tables, 8 figures)
 scripts/clean_docx_meta.py       strip converter-added hidden custom properties
+scripts/fix_docx_pagination.py   keep table captions/lead-ins/figures with their blocks
 ```
 
 The submission manuscript is `paper/RSCap-PEFT_ResearchSquare_manuscript.docx`
-(18 pages, A4, 9 tables, 8 figures, page numbers) built from `paper/DRAFT.md`
-and `paper/TABLES.md` via `make_docx_html.py`.
+(19 pages, A4, 9 numbered tables with sub-tables, 8 figures, page numbers)
+built from `paper/DRAFT.md` and `paper/TABLES.md` via `make_docx_html.py`.
 
 ## Main results (test CIDEr, 3 seeds mean)
 

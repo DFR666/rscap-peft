@@ -65,11 +65,11 @@ Notes: bf16 val CIDEr 2.3987 vs fp16 2.3940 at lr 5e-4 (test not evaluated); `tr
 | 10% (168) | 1.6841 ± 0.3425 | 1.6288 ± 0.2127 | 0.3383 ± 0.0135 | +0.0553 |
 | 25% (420) | 1.8067 ± 0.4434 | 2.3137 ± 0.0208 | 0.2064 ± 0.0410 | -0.5070 |
 | 50% (840) | 2.3673 ± 0.1869 | 3.2872 ± 0.0672 | 0.2129 ± 0.0628 | -0.9199 |
-| 100%% (1680) | 2.6406 ± 0.1596 | 3.6663 ± 0.0311 | 0.3119 ± 0.0530 | -1.0257 |
+| 100% (1680) | 2.6406 ± 0.1596 | 3.6663 ± 0.0311 | 0.3119 ± 0.0530 | -1.0257 |
 
 ## Table 5. E5 zero-shot transfer and E5b 1-epoch adaptation (test CIDEr)
 
-| Transfer | LoRA | Full FT | Target zero-shot | LoRA drop vs in-domain |
+| Transfer | LoRA | Full FT | Target zero-shot | LoRA drop vs source in-domain |
 |---|---|---|---|---|
 | RSICD → SYDNEY | 0.2295 | 0.2577 | 0.0672 | 67% |
 | RSICD → UCM | 0.3412 | 0.4265 | 0.1364 | 52% |
@@ -77,6 +77,8 @@ Notes: bf16 val CIDEr 2.3987 vs fp16 2.3940 at lr 5e-4 (test not evaluated); `tr
 | SYDNEY → UCM | 0.2909 | 0.3512 | 0.1364 | 82% |
 | UCM → RSICD | 0.1474 | 0.2077 | 0.0812 | 95% |
 | UCM → SYDNEY | 0.2759 | 0.3277 | 0.0672 | 90% |
+
+Note: transfer rows are single runs (seed 42); the drop is computed against the source model's seed-42 in-domain CIDEr (UCM 2.8232, Sydney 1.5969, RSICD 0.7061).
 
 E5b (1-epoch LoRA adaptation, lr 1e-3):
 

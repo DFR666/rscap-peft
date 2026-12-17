@@ -354,3 +354,48 @@
 - 3 下游影响：论文写作包（DRAFT.md + TABLES.md/.tex + CASES.md + references.bib + 8 图）齐备；投稿前仍需：核对 arXiv 作者列表、按目标期刊模板排版、可选补 METEOR/SPICE
 - 4 计划更新：v2.5 → v2.6（写作状态：初稿与材料齐备）
 - 5 下一步：等待用户决定投稿目标期刊并按模板排版；可选补 RSICD 少样本 / 256 vs 384 消融 / METEOR+SPICE
+
+### [2026-12-17] [v2.7] 预印本（Research Square）格式整理：作者信息、参考文献核实、Sydney 数据核实
+- 作者信息（用户提供）：Fengrui Dong（单作者），Shandong Agricultural University, Tai'an, Shandong, China；通讯邮箱 2787840694@qq.com；ORCID https://orcid.org/0009-0003-2466-3765 → 写入 DRAFT 标题页
+- 参考文献核实（arxiv.org 摘要页逐条抓取，2026-12-17）：16 条 arXiv 条目的标题/作者/年份已按页面修正并重写 `references.bib`（AeroLite=Zi et al. 2025 "Tag-Guided Lightweight Generation of Aerial Image Captions"；BRSIC=Zhou et al. 2025 "A Benchmark for Multi-Lingual..."；SatBLIP=Wu et al. 2026；PixLore=Bonilla-Salvador et al. 2023；ReconScore=Chen et al. 2026 "Evaluating Remote Sensing Image Captions Beyond Metric Biases"；RICapBench=Wang et al. 2026；DescribeEarth=Li et al. 2025；RS-MoE=Lin et al. 2024；RSGPT=Hu et al. 2023；FLEUR=Lee et al. 2024；HICEScore=Zeng et al. 2024；BRIDGE=Sarto et al. 2024；CAMScore=Cui et al. 2025；Pearl=Hirano et al. 2025；RSAdapter=Wang & Ghamisi 2023；RS5M/GeoRSCLIP=Zhang et al. 2023）；正文引用年份/作者同步修正，SatBLIP 加入 Related Work，3.1/3.4 补 BLIP（Li et al. 2022）与 CLIP（Radford et al. 2021）引用
+- Sydney 数据核实：Scientific Reports 2025（s41598-025-09853-8）正文亦写 "Sydney-Captions (613 images with limited diversity)"；原始 Qu et al. 2016 报 889 图 → DRAFT 4.1 改为 "public mirror 613 images, whereas the original release reported 889 images (Qu et al., 2016)"，Limitations 保留说明
+- Research Square 预印本格式（DRAFT.md 重排）：标题页（标题/作者/单位/通讯/ORCID/预印本声明）→ Abstract → Keywords（8 个）→ 1 Introduction / 2 Related work / 3 Methods / 4 Experimental setup / 5 Results / 6 Discussion / 7 Limitations / 8 Conclusions → Declarations（Ethics approval and consent to participate、Consent for publication、Availability of data and materials（含 GitHub 链接）、Competing interests、Funding、Authors' contributions、Acknowledgements）→ References（author-year 字母序 31 条）→ Figure legends（Fig.1–8）→ Tables（Table 1–9 指向 TABLES.md/.tex）→ Supplementary information
+- 1 错误自查：bib 旧条目的标题/作者存在偏差（如 AeroLite、BRSIC、ReconScore、CAMScore、Pearl 标题，RSGPT 作者应为 Hu 等）→ 已全部按 arXiv 页面替换；正文引用与 References 列表逐一核对一致；Research Square 官方 format 页面无法访问（404），按 Springer Nature 通用稿件结构（title page/abstract/keywords/main text/declarations/references/figure legends/tables）整理
+- 2 上游回看：DRAFT 数值未动，与 TABLES.md 一致；GitHub 链接已在 Declarations→Availability of data and materials 中
+- 3 下游影响：预印本可直接上传 Research Square（建议 Word/PDF 版本）；如需生成 docx 排版稿可再做
+- 4 计划更新：v2.6 → v2.7（状态：预印本格式完成）
+- 5 下一步：用户按 Research Square 流程上传（作者信息/ORCID/CC-BY 许可/领域分类），可选补 METEOR/SPICE 或补充实验
+
+### [2026-12-17] [v2.8] Word 投稿稿生成（Research Square 预印本）：docx 排版、图件修正、引用一致性检查
+- 产出：`output/paper/RSCap-PEFT_ResearchSquare_manuscript.docx`（A4、18 页、5534 词、9 张三线表、8 张内嵌图、页脚居中页码；标题页/Abstract/Keywords/1–8 节/Declarations/31 条 References/Figure legends/Tables/Supplementary information 齐全）
+- 构建链：`scripts/make_docx_html.py`（DRAFT.md + TABLES.md + outputs/figures → `output/paper/_build/manuscript.html`，@page A4 + 页脚页码，宽表 ≥10 列用 7pt）→ html-to-doc `convert_doc.py`（preflight 通过、page furniture 校验通过）→ `scripts/clean_docx_meta.py` 移除转换工具写入的隐藏自定义属性（docProps/custom.xml 的 AIGC 字段）并写入作者 Fengrui Dong / 论文标题等文档属性 → 本机 Word 导出 PDF 逐页目检（`_build/preview.pdf`，18 页）
+- 图件修正（目检发现）：`fig_e3_rank` 标注文字与柱标签重叠 → 左上角 + ylim 留白；`fig_train_curves` 图例遮挡曲线 → 图例移到图外下方一行；`fig_e3_lr` 顶部数值标签被上边框截断 → ylim 加 0.16；`fig_perturb` 图例压柱 → 图例移到图外下方
+- 引用一致性：新增 `scripts/check_refs.py`，发现 BLIP-2 在 2 Related work 被提及但未给引用且缺条目 → 补 "(Li et al., 2023)" 并在 References 插入 Li, J., Li, D., Savarese, S., & Hoi, S. (2023)；现 31 条引用 ↔ 31 条文献一一对应；bib 31 条作者/年份与 DRAFT 列表核对一致
+- 校验：docx 结构解析（9 tbl / 8 drawing / 31 refs / footer PAGE 域 / 图片 14.8cm 与表格 16.8cm 均在 16.8cm 版心内）；Word 打开统计 pages=18 words=5534 tables=9 shapes=8；转换器 verify 对含 "&" 的 3 条文献误报丢段（人工核对三段全文均在），以结构解析替代
+- 1 错误自查：转换器 verify 误报 3 条含 & 的参考文献缺失 → 逐条在 document.xml 中确认全文存在；clean_docx_meta 后 Word 仍正常打开
+- 2 上游回看：数值未改动，与 TABLES.md/v2.7 一致；DRAFT 仅新增 BLIP-2 引用 1 处 + 1 条文献
+- 3 下游影响：`paper/` 同步 docx + 更新后的 DRAFT.md/references.bib；README 增加 3 个新脚本与稿件说明；已推送 GitHub（db6bf06）
+- 4 计划更新：v2.7 → v2.8（状态：Word 投稿稿完成）
+- 5 下一步：用户上传 Research Square（Word 版）；可选项不变（METEOR/SPICE、RSICD 少样本、256 vs 384 消融、第二评分者）
+
+### [2026-12-17] [v2.9] 上传前全文核查：补齐 Word 稿缺失子表、修正表述精度、分页优化
+- 发现的实质问题（已修）：
+  1. `make_docx_html.py` 的 `parse_tables()` 每节只取第一个表格块 → Word 稿缺失 Table 3 注释、Table 5 的 E5b 子表、Table 6 的 3 个子表（候选级 Spearman / 系统级 Kendall / 扰动测试）、Table 7 的推理延迟子表。重写为顺序解析 TABLES.md 的全部表格块与表注（现 14 张表 + 7 条表注/小标题，Word 统计 tables=14）。
+  2. Table 4 末行 "100%% (1680)" 双百分号笔误（脚本非格式化字符串）→ "100%"。
+  3. Table 5 列名 "LoRA drop vs in-domain" 歧义（实为相对**源域** in-domain 下降）→ "LoRA drop vs source in-domain"，并补表注说明 seed-42 单次运行与源域参考值（UCM 2.8232 / Sydney 1.5969 / RSICD 0.7061）。
+  4. 正文 "Full-FT source models transfer slightly better ... (by 0.02–0.06 CIDEr)" 与数据不符（实际 0.027–0.085）→ "0.03–0.09"。
+  5. §5.4 in-domain 基准混用（前句 2.823 seed-42，后句 85% 对应 3-seed 均值 2.641）→ 明确写 seed-42 参考值，并把 85% 写成 "of the 3-seed in-domain LoRA mean ... (80% of the seed-42 value 2.823)"。
+  6. §5.1 把 3-seed 均值差 1.026 与 seed-42 bootstrap p 并列 → 改为 "3-seed mean gap 1.026（seed-42 pair: 0.812, 95% CI 0.626–1.009, p=0.001）"，Sydney 同理（mean gap 0.697；seed-42 pair 0.270, CI −0.045–0.563, p=0.088）。
+  7. 摘要 "closing most of the gap" 与 RSICD 仅 59% 不符 → "recovering 59–72% of full fine-tuning CIDEr"。
+  8. "statistically indistinguishable" 未做检验 → 改为 "differ by at most 0.17 CIDEr, within seed variance"；贡献 2 "(max +0.06)" → "never leads by more than 0.06 and trails by up to 0.17"。
+  9. "supporting rater reliability"（单评分者）→ "indicating that the rater penalised content mismatches as instructed"。
+  10. CLIPScore 0.753（全测试集）与 0.750（50 图子集）混用 → 分别注明口径；§5.5 长度/重复统计注明 "In the 50-image subset"。
+  11. §3.3 "no early stopping; patience 15" 自相矛盾 → "early-stopping patience 15, not reached within 15 epochs"。
+  12. 补充 "Sydney→RSICD margin small (0.085 vs 0.081)" 的如实说明。
+- 版式：新增 `scripts/fix_docx_pagination.py`，对表题/表内小标题/图片段落加 `w:keepNext`（22 段）、表格行加 `w:cantSplit`（144 行）；微调行距 1.55→1.5、表格内边距 2.5→2.2pt，页数 18→19（去掉近乎空白的尾页），Word 统计 pages=19 words=5837 tables=14 shapes=8；逐页目检 p1/p12/p15/p16/p17/p19 无孤立表题、无截断。
+- 校验：docx 结构 14 tbl / 8 drawing / 31 refs / footer PAGE；无 `**`、反引号、路径残留；`check_refs.py` 31↔31 通过；Word 正常打开无修复提示。
+- 1 错误自查：parse_tables 只取首个表格块属结构性漏内容，之前 18 页版本同样缺失，已修复并复核每个子表数值（2.2487/0.1568/0.1406、0.756/0.678/0.677/0.501、0.400/0.527/1.000/−0.105、45.8–60.8 等）与 JSON 一致。
+- 2 上游回看：所有实验数值未改动；仅表格列名/表注/排版与正文措辞调整。
+- 3 下游影响：`paper/` 同步 docx、DRAFT.md、TABLES.md/.tex；README 更新页数与脚本清单；推送 GitHub。
+- 4 计划更新：v2.8 → v2.9（状态：Word 投稿稿已核查，可上传）。
+- 5 下一步：用户上传 Research Square（Word 版）；Funding 声明（无资助）请用户确认；可选项不变。

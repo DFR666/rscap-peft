@@ -140,14 +140,14 @@ def table_e4():
             p, ntrain[int(p)],
             fmt(r["lora"]["cider"], r["lora"]["sd"]), fmt(r["full"]["cider"], r["full"]["sd"]),
             fmt(r["linear"]["cider"], r["linear"]["sd"]), r["lora"]["cider"] - r["full"]["cider"]))
-    P("| 100%% (1680) | 2.6406 ± 0.1596 | 3.6663 ± 0.0311 | 0.3119 ± 0.0530 | -1.0257 |")
+    P("| 100% (1680) | 2.6406 ± 0.1596 | 3.6663 ± 0.0311 | 0.3119 ± 0.0530 | -1.0257 |")
     P("")
 
 
 def table_e5():
     d = J("e5_transfer.json")["rows"]
     P("## Table 5. E5 zero-shot transfer and E5b 1-epoch adaptation (test CIDEr)\n")
-    P("| Transfer | LoRA | Full FT | Target zero-shot | LoRA drop vs in-domain |")
+    P("| Transfer | LoRA | Full FT | Target zero-shot | LoRA drop vs source in-domain |")
     P("|---|---|---|---|---|")
     for r in d:
         if r["kind"] != "lora":
@@ -157,6 +157,7 @@ def table_e5():
         drop = (1 - r["CIDEr"] / r["in_domain"]) * 100 if r["in_domain"] else float("nan")
         P("| %s → %s | %.4f | %.4f | %.4f | %.0f%% |" % (r["src"].upper(), r["tgt"].upper(), r["CIDEr"], fv, r["zero_target"], drop))
     P("")
+    P("Note: transfer rows are single runs (seed 42); the drop is computed against the source model's seed-42 in-domain CIDEr (UCM 2.8232, Sydney 1.5969, RSICD 0.7061).\n")
     P("E5b (1-epoch LoRA adaptation, lr 1e-3):\n")
     P("| Direction | Zero-shot transfer | 1 epoch lr 1e-4 | 1 epoch lr 1e-3 | 3 epochs lr 1e-3 | In-domain LoRA |")
     P("|---|---|---|---|---|---|")

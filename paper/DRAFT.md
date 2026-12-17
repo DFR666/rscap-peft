@@ -20,11 +20,11 @@ captioning benchmarks (UCM-Captions, Sydney-Captions, RSICD) and three training
 regimes: full fine-tuning, LoRA, and a linear probe. LoRA on all decoder
 self-attention, cross-attention, feed-forward and vision blocks (A+B+C+D, r=16,
 2.57% trainable parameters) reaches test CIDEr of 2.64/1.34/0.59 on
-UCM/Sydney/RSICD versus 3.67/2.04/0.99 for full fine-tuning — closing most of
-the gap at 38× smaller checkpoints and 3.09 GB vs 5.43 GB peak training
-memory — but it brings no few-shot advantage: at 1–10% of UCM training data
-LoRA and full fine-tuning are statistically indistinguishable (difference
-≤0.17 CIDEr). We further conduct a reference-free evaluation study
+UCM/Sydney/RSICD versus 3.67/2.04/0.99 for full fine-tuning — recovering
+59–72% of full fine-tuning CIDEr at 38× smaller checkpoints and 3.09 GB vs
+5.43 GB peak training memory — but it brings no few-shot advantage: at 1–10%
+of UCM training data LoRA and full fine-tuning differ by at most 0.17 CIDEr,
+within seed variance. We further conduct a reference-free evaluation study
 (CLIPScore and retrieval-based ReconRet) with a 300-caption blind human
 evaluation and a controlled perturbation test. Reference-based metrics rank
 candidates and systems consistently with human content judgements (candidate
@@ -67,9 +67,11 @@ remain open for RS captioning:
    A+B+C+D LoRA (2.57% parameters) reaches 72%/66%/59% of full-FT CIDEr on the
    three datasets while reducing checkpoint size 38× (23.6 MB vs 895.9 MB).
 2. A negative few-shot result: on UCM, LoRA has no advantage over full
-   fine-tuning at 1–10% training data (max +0.06 CIDEr), and a cross-dataset
-   study showing transfer drops 52–95% relative to in-domain performance, with
-   1-epoch target adaptation recovering 85% only on the easier target (UCM).
+   fine-tuning at 1–10% training data (it never leads by more than 0.06 CIDEr
+   and trails by up to 0.17), and a cross-dataset study showing that transfer
+   drops 52–95% relative to the source model's in-domain CIDEr, with 1-epoch
+   target adaptation recovering 85% of the in-domain mean only on the easier
+   target (UCM).
 3. A reference-free meta-evaluation with a blind 300-caption human evaluation
    and a controlled perturbation test showing that CLIPScore is blind to
    repetition/fluency errors (ρ = 0.06 with human fluency; −0.007 under
@@ -149,8 +151,8 @@ adds 0.62M (2.84% total).
   decay 0.05; linear probe lr 1e-4 (only the LM head is trainable, 0.62M).
 - 15 epochs, cosine schedule with 5% warmup, batch size 8 with gradient
   accumulation 4 (effective 32), fp16 mixed precision.
-- Model selection: best validation CIDEr with greedy decoding (no early
-  stopping; patience 15); test evaluation with beam size 3.
+- Model selection: best validation CIDEr with greedy decoding (early-stopping
+  patience 15, not reached within 15 epochs); test evaluation with beam size 3.
 - All runs use 3 seeds (42, 1024, 2026); we report mean ± sd.
 
 ### 3.4 Metrics and tokenisation
@@ -199,10 +201,11 @@ evaluated on the test split with beam size 3 (max 30 new tokens).
 On all three datasets the ordering is consistent:
 zero-shot < linear probe < LoRA A+B (lr 1e-4) < LoRA A+B+C+D (lr 1e-3) < full FT.
 UCM: 0.136 / 0.312 / 0.668 / **2.641 ± 0.160** / 3.666 ± 0.031 CIDEr; the
-LoRA–full gap is 1.026 (paired bootstrap p = 0.001 on seed 42). Sydney:
-0.067 / 0.327 / 0.749 / **1.340 ± 0.267** / 2.038 ± 0.155 (gap 0.697; p = 0.088
-for a single seed pair, n = 58 test images). RSICD: 0.081 / 0.073 / 0.142 /
-**0.586 ± 0.168** / 0.985 ± 0.016 (gap 0.399). LoRA therefore meets our
+3-seed mean LoRA–full gap is 1.026 (seed-42 pair: 0.812, 95% CI 0.626–1.009,
+paired bootstrap p = 0.001). Sydney: 0.067 / 0.327 / 0.749 /
+**1.340 ± 0.267** / 2.038 ± 0.155 (mean gap 0.697; seed-42 pair: 0.270, 95% CI
+−0.045 to 0.563, p = 0.088, n = 58 test images). RSICD: 0.081 / 0.073 / 0.142 /
+**0.586 ± 0.168** / 0.985 ± 0.016 (mean gap 0.399). LoRA therefore meets our
 pre-registered criterion (gap ≤ 1.5 CIDEr, ≤ 5% trainable parameters) on all
 three datasets, at 2.57% parameters and 38× smaller checkpoints. The linear
 probe barely improves over zero-shot on RSICD (0.073 vs 0.081), showing that
@@ -228,8 +231,9 @@ adapting only the output head cannot align vision and language features.
 With 1% (17 images) / 5% / 10% / 25% / 50% of the training data, LoRA ABCD
 reaches 0.697 / 1.135 / 1.684 / 1.807 / 2.367 CIDEr versus 0.668 / 1.305 /
 1.629 / 2.314 / 3.287 for full fine-tuning. The LoRA−full difference is
-+0.03 / −0.17 / +0.06 / −0.51 / −0.92: at ≤10% data the two are
-indistinguishable, and at ≥25% full FT clearly overtakes LoRA. LoRA also shows
++0.03 / −0.17 / +0.06 / −0.51 / −0.92: at ≤10% data the differences are within
+seed variance and show no consistent direction, whereas at ≥25% full FT clearly
+overtakes LoRA. LoRA also shows
 much larger seed variance at small data (sd up to 0.44). We therefore find no
 few-shot advantage for LoRA on UCM; its benefit in our setting is memory and
 storage efficiency, not data efficiency. The linear probe degrades at 25–50%
@@ -237,23 +241,25 @@ storage efficiency, not data efficiency. The linear probe degrades at 25–50%
 
 ### 5.4 Cross-dataset transfer and light adaptation (Table 5)
 Zero-shot transfer from a model trained on another dataset drops 52–95%
-relative to in-domain CIDEr (e.g., UCM→Sydney LoRA 0.276 vs in-domain 2.823;
+relative to the source model's in-domain CIDEr (seed-42 in-domain values:
+UCM 2.823, Sydney 1.597, RSICD 0.706; e.g., UCM→Sydney LoRA 0.276 vs 2.823,
 RSICD→UCM 0.341 vs 0.706), yet all 12 transfer settings remain at or above the
-target zero-shot baseline (e.g., 0.341 vs 0.136 on UCM). Full-FT source models
-transfer slightly better than LoRA ones (by 0.02–0.06 CIDEr). One epoch of
-target-domain LoRA adaptation (lr 1e-3) recovers 85% of in-domain LoRA
-performance for RSICD→UCM (0.341 → 2.249), but not for UCM→RSICD (0.147 →
-0.159 at 1 epoch, 0.141 at 3 epochs); lr 1e-4 with one epoch is too few steps
-and degrades both directions. Light adaptation is thus effective on the
-easier target domain only.
+target zero-shot baseline (e.g., 0.341 vs 0.136 on UCM), although the margin is
+small for Sydney→RSICD (0.085 vs 0.081). Full-FT source models transfer
+slightly better than LoRA ones (by 0.03–0.09 CIDEr). One epoch of target-domain
+LoRA adaptation (lr 1e-3) recovers 85% of the 3-seed in-domain LoRA mean for
+RSICD→UCM (0.341 → 2.249 vs 2.641; 80% of the seed-42 value 2.823), but not for
+UCM→RSICD (0.147 → 0.159 at 1 epoch, 0.141 at 3 epochs); lr 1e-4 with one
+epoch is too few steps and degrades both directions. Light adaptation is thus
+effective on the easier target domain only.
 
 ### 5.5 Human evaluation and reference-free metrics (Table 6)
 Human scores (50 images × 6 candidates, 300 captions; all 300 scored, 181
 free-text notes): full FT 4.88 average (relevance 4.96 / accuracy 4.94 /
 fluency 4.74), LoRA A+B+C+D 4.74 (4.94 / 4.70 / 4.58), zero-shot 3.74
 (3.20 / 3.24 / 4.78), LoRA A+B 3.34, linear 3.30 (fluency 2.42), mismatch
-negative 2.42 (content 1.20). The negative is clearly separated, supporting
-rater reliability.
+negative 2.42 (content 1.20). The negative is clearly separated from all
+systems, indicating that the rater penalised content mismatches as instructed.
 
 Candidate-level Spearman with the human average (n = 300): CIDEr 0.756,
 BLEU-4 0.678, ROUGE-L 0.677, CLIPScore 0.501. Against the human content score
@@ -263,7 +269,8 @@ fluency (0.061, p = 0.29).
 
 System-level Kendall τ against human content scores: CIDEr, BLEU-4 and ROUGE-L
 all τ = 1.000 (p = 0.017); CLIPScore τ = −0.105 (p = 0.80) because it ranks
-zero-shot first (0.750 vs 0.727 for full FT). Against the total human score
+zero-shot first (0.750 vs 0.727 for full FT on the 50-image subset). Against
+the total human score
 (which includes fluency), reference metrics drop to τ = 0.40 and CLIPScore
 rises to 0.53 — the difference is driven by zero-shot's fluent but
 content-poor captions.
@@ -271,15 +278,16 @@ content-poor captions.
 Across the full system pool (12 UCM / 10 Sydney / 10 RSICD evaluated
 systems), system-level agreement between CLIPScore and CIDEr is strongly
 dataset-dependent: Spearman 0.427 (UCM), 0.855 (Sydney), 0.927 (RSICD); for
-MRR 0.559 / 0.770 / 0.952. On UCM, zero-shot ranks last by CIDEr (0.136) but
-first by CLIPScore (0.753). A length/repetition control analysis on the 300
-candidates shows that candidate-level CLIPScore is almost uncorrelated with
-caption length (ρ = 0.022) and repetition (ρ = −0.092); controlling for both,
-the partial Spearman between CLIPScore and human content drops from 0.462 to
-0.399, and stratified correlations are 0.50 / 0.54 / 0.36 for short / medium /
-long captions. At the system level, zero-shot has the shortest captions
-(9.2 words) and the highest CLIPScore (0.750) while linear produces 25.4-word
-repetitive captions (repeated-bigram share 0.36) yet still scores 0.691.
+MRR 0.559 / 0.770 / 0.952. On the full UCM test split, zero-shot ranks last by
+CIDEr (0.136) but first by CLIPScore (0.753). A length/repetition control
+analysis on the 300 candidates shows that candidate-level CLIPScore is almost
+uncorrelated with caption length (ρ = 0.022) and repetition (ρ = −0.092);
+controlling for both, the partial Spearman between CLIPScore and human content
+drops from 0.462 to 0.399, and stratified correlations are 0.50 / 0.54 / 0.36
+for short / medium / long captions. In the 50-image subset, zero-shot has the
+shortest captions (9.2 words) and the highest CLIPScore (0.750), while linear
+produces 25.4-word repetitive captions (repeated-bigram share 0.36) yet still
+scores 0.691.
 
 Perturbation test (same UCM predictions, controlled corruptions): CIDEr
 drops from 3.635 to 0.346 under sentence duplication (−3.29) and to 1.197
