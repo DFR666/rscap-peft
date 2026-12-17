@@ -3,6 +3,10 @@
 Low-resource adaptation of a small vision-language model for remote sensing
 image captioning, with an evaluation study.
 
+Preprint manuscript: `paper/RSCap-PEFT_ResearchSquare_manuscript.docx`
+(tag [`v1.0-preprint`](https://github.com/DFR666/rscap-peft/releases/tag/v1.0-preprint),
+commit `aeb36bb`).
+
 The repository contains a complete, reproducible study of LoRA fine-tuning of
 BLIP-base (224M) on UCM-Captions, Sydney-Captions and RSICD:
 
