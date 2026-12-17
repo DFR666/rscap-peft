@@ -359,6 +359,15 @@ blind human evaluation and a perturbation test show that reference-free metrics
 system rankings, so reference-based evaluation remains necessary for RS
 captioning model selection.
 
+## Data Availability
+The code, analysis scripts, evaluation predictions, result tables, figures,
+the human-evaluation package and the paper materials are publicly available at
+https://github.com/DFR666/rscap-peft. UCM-Captions, Sydney-Captions and RSICD
+are publicly available datasets (Qu et al., 2016; Lu et al., 2018); we do not
+redistribute the images. Trained model checkpoints and raw training logs are
+not included in the repository because of their size; they can be regenerated
+with the provided scripts or obtained from the authors on reasonable request.
+
 ---
 
 ## Figures
