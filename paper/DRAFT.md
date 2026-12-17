@@ -31,7 +31,7 @@ candidates and systems consistently with human content judgements (candidate
 Spearman 0.68–0.76; system Kendall τ = 1.0 on human content scores), whereas
 CLIPScore is insensitive to fluency/repetition errors (ρ = 0.06 with human
 fluency; −0.007 CLIPScore change under sentence duplication vs −3.29 CIDEr) and
-reverses the system ranking on UCM (τ = −0.11). Our results show that
+ranks the weakest system (zero-shot) first on UCM (τ = −0.11). Our results show that
 reference-free metrics are not yet a substitute for reference-based evaluation
 in RS captioning model selection, and we release the protocol, predictions and
 evaluation package.
@@ -75,8 +75,8 @@ remain open for RS captioning:
 3. A reference-free meta-evaluation with a blind 300-caption human evaluation
    and a controlled perturbation test showing that CLIPScore is blind to
    repetition/fluency errors (ρ = 0.06 with human fluency; −0.007 under
-   sentence duplication vs −3.29 CIDEr) and reverses the system ranking on UCM
-   (Kendall τ = −0.105 vs human content scores; reference-based metrics reach
+   sentence duplication vs −3.29 CIDEr) and ranks the weakest system (zero-shot)
+   first on UCM (Kendall τ = −0.105 vs human content scores; reference-based metrics reach
    τ = 1.0).
 4. Released code, predictions, human-evaluation package and all result tables
    for reproducibility.
@@ -105,7 +105,7 @@ work, PixLore (Bonilla-Salvador et al., 2023) applies LoRA to BLIP-2 (Li et al.,
 (Wang and Ghamisi, 2023) uses adapters for RS visual question answering, and AeroLite (Zi et al., 2025)
 combines 1-3B LLMs with two-stage LoRA for aerial captioning. However, the
 effect of *where* adapters are placed (self-attention, cross-attention, FFN,
-vision blocks), rank, learning rate, few-shot behaviour and transferability
+vision blocks), rank, learning rate, few-shot behavior and transferability
 has not been systematically measured for RS captioning at the 224M scale.
 
 **Image captioning evaluation.** Reference-based metrics - BLEU (Papineni et
@@ -155,10 +155,10 @@ adds 0.62M (2.84% total).
   patience 15, not reached within 15 epochs); test evaluation with beam size 3.
 - All runs use 3 seeds (42, 1024, 2026); we report mean ± sd.
 
-### 3.4 Metrics and tokenisation
+### 3.4 Metrics and tokenization
 Reference-based metrics (BLEU-4, ROUGE-L, CIDEr) are computed with
-pycocoevalcap after a pure-Python PTB-style normalisation (punctuation
-detached, case preserved), which matches the standard PTB tokenisation used by
+pycocoevalcap after a pure-Python PTB-style normalization (punctuation
+detached, case preserved), which matches the standard PTB tokenization used by
 the Java scorer without requiring Java. Reference-free metrics: CLIPScore
 (CLIP ViT-B/32; Radford et al., 2021; 2.5·max(cos,0), 224 input, no prompt
 prefix) and ReconRet
@@ -206,7 +206,7 @@ paired bootstrap p = 0.001). Sydney: 0.067 / 0.327 / 0.749 /
 **1.340 ± 0.267** / 2.038 ± 0.155 (mean gap 0.697; seed-42 pair: 0.270, 95% CI
 −0.045 to 0.563, p = 0.088, n = 58 test images). RSICD: 0.081 / 0.073 / 0.142 /
 **0.586 ± 0.168** / 0.985 ± 0.016 (mean gap 0.399). LoRA therefore meets our
-pre-registered criterion (gap ≤ 1.5 CIDEr, ≤ 5% trainable parameters) on all
+pre-specified criterion (gap ≤ 1.5 CIDEr, ≤ 5% trainable parameters) on all
 three datasets, at 2.57% parameters and 38× smaller checkpoints. The linear
 probe barely improves over zero-shot on RSICD (0.073 vs 0.081), showing that
 adapting only the output head cannot align vision and language features.
@@ -309,7 +309,7 @@ inference cost once merged, but is ~1.6× slower if left unmerged.
 ### 5.7 Error profile (Table 8)
 On UCM, LoRA A+B+C+D predictions are close to full FT in length (14.5 vs
 12.5 words), token F1 (0.671 vs 0.708), scene-word coverage (0.967 vs 0.971)
-and colour coverage (0.609 vs 0.565). The weak baselines fail differently:
+and color coverage (0.609 vs 0.565). The weak baselines fail differently:
 LoRA A+B and linear produce long repetitive captions (22.5 / 25.8 words,
 repeated 2-gram share 0.101 / 0.350), which the human notes confirm (linear:
 43/50 candidates flagged for repetition, 21/50 for grammar; LoRA A+B: 18/50
@@ -331,8 +331,8 @@ reference set is more dispersed (LOO-CIDEr 3.49 vs 4.63 on val).
 3. **Learning rate is the dominant hyper-parameter for LoRA**, more important
    than placement or rank: 1e-4 → 1e-3 changes UCM CIDEr from 0.67 to 2.82.
 4. **Reference-free metrics cannot replace reference-based metrics for model
-   selection here.** CLIPScore ignores fluency/repetition errors and reverses
-   the system ranking on UCM; ReconRet is sensitive to gross mismatch but
+   selection here.** CLIPScore ignores fluency/repetition errors and ranks the
+   weakest UCM system first; ReconRet is sensitive to gross mismatch but
    nearly blind to duplication. Reference-based metrics agree with human
    content judgements (τ = 1.0 on five systems). We recommend reporting
    reference-free metrics only as diagnostic complements, with length /
@@ -359,12 +359,12 @@ reference set is more dispersed (LOO-CIDEr 3.49 vs 4.63 on val).
 We presented a controlled evaluation of LoRA for remote sensing image
 captioning on three public benchmarks, covering accuracy, ablations, few-shot,
 transfer, efficiency, human evaluation and reference-free metrics. LoRA with
-adapters on all decoder and vision blocks (r=16, lr 1e-3) recovers most of
-full fine-tuning performance at 2.57% of the parameters and 1/38 of the
+adapters on all decoder and vision blocks (r=16, lr 1e-3) recovers 59–72% of
+full fine-tuning CIDEr at 2.57% of the parameters and 1/38 of the
 checkpoint size, while offering no few-shot advantage on UCM. A 300-caption
 blind human evaluation and a perturbation test show that reference-free metrics
-(CLIPScore, ReconRet) miss fluency and repetition errors and can reverse
-system rankings, so reference-based evaluation remains necessary for RS
+(CLIPScore, ReconRet) miss fluency and repetition errors and can rank the
+weakest system first, so reference-based evaluation remains necessary for RS
 captioning model selection.
 
 ## Declarations

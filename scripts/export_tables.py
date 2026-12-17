@@ -238,10 +238,11 @@ def table_e8():
                 v["token_f1"], v["colors"]["coverage_given_ref"], v["numbers"]["coverage_given_ref"],
                 v["scene"]["coverage_given_ref"], v["cider_mean"], v["cider_lt0.5_share"]))
     P("")
+    P("Note: Uniq = distinct captions / images; Tpl3 = share of images whose caption occurs at least three times; Len = mean caption length (words); Rep2 = mean within-caption repeated-bigram share; TokenF1 = token-level F1 against the five references; ColorCov / NumCov / SceneCov = share of reference-mentioned color / number / scene words that also appear in the prediction; <0.5 = share of images with per-image CIDEr below 0.5.\n")
 
 
 def table_sig():
-    P("## Table 9. Paired bootstrap (per-image CIDEr, B=2000)\n")
+    P("## Table 9. Paired bootstrap (per-image CIDEr, B=2000; diff = A − B)\n")
     P("| Dataset | A | B | diff | 95% CI | p |")
     P("|---|---|---|---|---|---|")
     for ds in ["ucm", "sydney", "rsicd"]:

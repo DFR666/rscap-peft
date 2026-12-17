@@ -173,7 +173,9 @@ Inference latency (UCM 100 images, batch 16, 256 input, fp16):
 | rsicd | lora_AB_s42 | 0.900 | 0.084 | 26.0 | 0.135 | 0.382 | 0.896 | 0.968 | 0.979 | 0.129 | 0.927 |
 | rsicd | linear_s42 | 0.703 | 0.283 | 26.7 | 0.321 | 0.369 | 0.908 | 0.942 | 0.948 | 0.066 | 0.964 |
 
-## Table 9. Paired bootstrap (per-image CIDEr, B=2000)
+Note: Uniq = distinct captions / images; Tpl3 = share of images whose caption occurs at least three times; Len = mean caption length (words); Rep2 = mean within-caption repeated-bigram share; TokenF1 = token-level F1 against the five references; ColorCov / NumCov / SceneCov = share of reference-mentioned color / number / scene words that also appear in the prediction; <0.5 = share of images with per-image CIDEr below 0.5.
+
+## Table 9. Paired bootstrap (per-image CIDEr, B=2000; diff = A − B)
 
 | Dataset | A | B | diff | 95% CI | p |
 |---|---|---|---|---|---|

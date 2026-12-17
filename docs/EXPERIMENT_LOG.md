@@ -399,3 +399,15 @@
 - 3 下游影响：`paper/` 同步 docx、DRAFT.md、TABLES.md/.tex；README 更新页数与脚本清单；推送 GitHub。
 - 4 计划更新：v2.8 → v2.9（状态：Word 投稿稿已核查，可上传）。
 - 5 下一步：用户上传 Research Square（Word 版）；Funding 声明（无资助）请用户确认；可选项不变。
+
+### [2026-12-17] [v3.0] 第二轮上传前复核：一致性验证 + 措辞/拼写/表注收尾
+- 一致性验证（均通过）：docx 与 DRAFT 正文 130 句逐句比对 0 缺失；TABLES.md 14 张表与 docx 14 张表逐格比对 0 差异；31 条参考文献与 8 条图注全部在 docx 中；docx 内嵌 8 张 PNG 与 outputs/figures 最新文件 MD5 完全一致；check_refs 31↔31。
+- 措辞修正：摘要/贡献3/§6-4/§8 的 "reverses the system ranking on UCM" 改为 "ranks the weakest system (zero-shot) first on UCM"（τ=−0.105 并非完全反序）；§8 "recovers most of full fine-tuning performance" → "recovers 59–72% of full fine-tuning CIDEr"；"pre-registered criterion" → "pre-specified criterion"（无正式注册）。
+- 拼写统一为美式：behaviour→behavior、colour→color、tokenisation→tokenization、normalisation→normalization（与 ColorCov / Optimizer 一致）。
+- 表注：Table 8 增加列定义注释（Uniq/Tpl3/Len/Rep2/TokenF1/ColorCov/NumCov/SceneCov/<0.5）；Table 9 标题补 "diff = A − B"。
+- 重建：make_docx_html → convert_doc → clean_docx_meta → fix_docx_pagination；Word 统计 pages=19 words=5919 tables=14 shapes=8；目检 p14/p18/p19 无孤立表题、注释完整。
+- 1 错误自查：上一轮已修 parse_tables 漏表问题；本轮逐格比对确认 14 表无遗漏、无差异。
+- 2 上游回看：实验数值未改动。
+- 3 下游影响：paper/ 同步；GitHub 推送。
+- 4 计划更新：v2.9 → v3.0（状态：可上传）。
+- 5 下一步：用户上传 Research Square；Funding（无资助）待用户确认。
