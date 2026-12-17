@@ -5,7 +5,7 @@ image captioning, with an evaluation study.
 
 Preprint manuscript: `paper/RSCap-PEFT_ResearchSquare_manuscript.docx`
 (tag [`v1.0-preprint`](https://github.com/DFR666/rscap-peft/releases/tag/v1.0-preprint),
-commit `aeb36bb`).
+which pins the commit; its hash is shown on the tag page).
 
 The repository contains a complete, reproducible study of LoRA fine-tuning of
 BLIP-base (224M) on UCM-Captions, Sydney-Captions and RSICD:
@@ -118,7 +118,7 @@ scripts/fix_docx_pagination.py   keep table captions/lead-ins/figures with their
 ```
 
 The submission manuscript is `paper/RSCap-PEFT_ResearchSquare_manuscript.docx`
-(19 pages, A4, Tables 1-9 with sub-tables 5b, 6b-6d, 7b, 8 figures, page
+(21 pages, A4, Tables 1-9 with sub-tables 5b, 6b-6d, 7b, 8 figures, page
 numbers) built from `paper/DRAFT.md` and `paper/TABLES.md` via
 `make_docx_html.py`.
 
