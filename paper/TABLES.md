@@ -28,7 +28,9 @@
 | RSICD | LoRA A+B+C+D (ours) | 5.90M (2.57%) | 0.2193 ± 0.0367 | 0.4326 ± 0.0236 | 0.5856 ± 0.1684 |
 | RSICD | Full fine-tuning | 224M (100%) | 0.3463 ± 0.0067 | 0.5610 ± 0.0028 | 0.9850 ± 0.0161 |
 
-## Table 3. E3 ablations on UCM (seed 42, test CIDEr; BLEU-4 / ROUGE-L)
+Note: percentages are trainable parameters divided by the total parameters of the adapted model (224.0M backbone plus adapters: 226.3M for A+B, 227.8M for A+B+C, 229.9M for A+B+C+D; the linear probe trains a 0.62M subset of the 224.0M model).
+
+## Table 3. E3 ablations on UCM (seed 42, test CIDEr; BLEU-4 / ROUGE-L; used for configuration selection)
 
 | Ablation | Config | CIDEr | BLEU-4 | ROUGE-L | #Trainable |
 |---|---|---|---|---|---|
@@ -67,7 +69,7 @@ Notes: bf16 val CIDEr 2.3987 vs fp16 2.3940 at lr 5e-4 (test not evaluated); `tr
 | 50% (840) | 2.3673 ± 0.1869 | 3.2872 ± 0.0672 | 0.2129 ± 0.0628 | -0.9199 |
 | 100% (1680) | 2.6406 ± 0.1596 | 3.6663 ± 0.0311 | 0.3119 ± 0.0530 | -1.0257 |
 
-## Table 5. E5 zero-shot transfer and E5b 1-epoch adaptation (test CIDEr)
+## Table 5. E5 zero-shot cross-dataset transfer (test CIDEr, seed 42)
 
 | Transfer | LoRA | Full FT | Target zero-shot | LoRA drop vs source in-domain |
 |---|---|---|---|---|
@@ -80,14 +82,14 @@ Notes: bf16 val CIDEr 2.3987 vs fp16 2.3940 at lr 5e-4 (test not evaluated); `tr
 
 Note: transfer rows are single runs (seed 42); the drop is computed against the source model's seed-42 in-domain CIDEr (UCM 2.8232, Sydney 1.5969, RSICD 0.7061).
 
-E5b (1-epoch LoRA adaptation, lr 1e-3):
+## Table 5b. E5b 1-epoch target-domain LoRA adaptation (test CIDEr, lr 1e-3)
 
 | Direction | Zero-shot transfer | 1 epoch lr 1e-4 | 1 epoch lr 1e-3 | 3 epochs lr 1e-3 | In-domain LoRA |
 |---|---|---|---|---|---|
 | RSICD → UCM | 0.3412 | 0.1568 | 2.2487 | - | 2.6406 |
 | UCM → RSICD | 0.1474 | 0.0432 | 0.1594 | 0.1406 | 0.5856 |
 
-## Table 6. E6 human evaluation (UCM, 50 images × 6 candidates, blind)
+## Table 6. E6 human evaluation (UCM, 50 images × 6 candidates, single rater, labels hidden, order shuffled)
 
 | System | Relevance | Accuracy | Fluency | Avg | Content (rel+acc)/2 |
 |---|---|---|---|---|---|
@@ -98,7 +100,7 @@ E5b (1-epoch LoRA adaptation, lr 1e-3):
 | full | 4.960 | 4.940 | 4.740 | 4.880 | 4.950 |
 | neg_mismatch | 1.220 | 1.180 | 4.860 | 2.420 | 1.200 |
 
-Candidate-level Spearman (n=300):
+## Table 6b. Candidate-level Spearman correlations with human scores (n = 300)
 
 | Metric | vs human total | vs human content |
 |---|---|---|
@@ -107,7 +109,7 @@ Candidate-level Spearman (n=300):
 | ROUGE-L | 0.677 | 0.696 |
 | CLIPScore | 0.501 | 0.462 |
 
-System-level Kendall τ (5 systems):
+## Table 6c. System-level Kendall τ (5 systems)
 
 | Metric | vs human total | vs human content |
 |---|---|---|
@@ -116,7 +118,7 @@ System-level Kendall τ (5 systems):
 | ROUGE-L | 0.400 | 1.000 |
 | CLIPScore | 0.527 | -0.105 |
 
-Perturbation test (UCM, same predictions):
+## Table 6d. Perturbation test on the same UCM predictions
 
 | Variant | CIDEr | CLIPScore | MRR |
 |---|---|---|---|
@@ -129,7 +131,7 @@ Perturbation test (UCM, same predictions):
 | generic | 0.0152 | 0.6101 | 0.0282 |
 | oracle | 4.8372 | 0.7307 | 0.2525 |
 
-## Table 7. E7 efficiency
+## Table 7. E7 training efficiency (3 seeds)
 
 | Dataset | Mode | #Trainable | % | Checkpoint (MB) | Peak GPU (GB) | s/epoch | Train (min) |
 |---|---|---|---|---|---|---|---|
@@ -143,7 +145,7 @@ Perturbation test (UCM, same predictions):
 | rsicd | lora | 5.90M | 2.566 | 23.6 | 3.09 | 258.1 | 64.5 |
 | rsicd | linear | 0.62M | 0.276 | 895.9 | 1.55 | 95.0 | 23.7 |
 
-Inference latency (UCM 100 images, batch 16, 256 input, fp16):
+## Table 7b. Inference latency (UCM, 100 images, batch 16, 256 input, fp16)
 
 | Model | beam=3 ms/img | beam=1 ms/img |
 |---|---|---|

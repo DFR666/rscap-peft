@@ -27,10 +27,11 @@ def main():
     i = 0
     tno = 0
     while i < len(lines):
-        m = re.match(r"^## (Table \d+\. .*)$", lines[i])
+        m = re.match(r"^## (Table (\d+[a-z]?)\. .*)$", lines[i])
         if m:
             tno += 1
-            cap = m.group(1).replace("Table %d. " % tno, "")
+            tlabel = m.group(2)
+            cap = m.group(1).replace("Table %s. " % tlabel, "")
             cap = cap.replace("_", r"\_").replace("±", r"$\pm$").replace("→", r"$\to$")
             i += 1
             # skip blank lines
@@ -50,7 +51,7 @@ def main():
             out.append("\\begin{table}[t]")
             out.append("\\centering")
             out.append("\\caption{%s}" % cap)
-            out.append("\\label{tab:t%d}" % tno)
+            out.append("\\label{tab:t%s}" % tlabel)
             out.append("\\small")
             out.append("\\begin{tabular}{%s}" % colspec)
             out.append("\\toprule")

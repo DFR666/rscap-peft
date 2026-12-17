@@ -411,3 +411,17 @@
 - 3 下游影响：paper/ 同步；GitHub 推送。
 - 4 计划更新：v2.9 → v3.0（状态：可上传）。
 - 5 下一步：用户上传 Research Square；Funding（无资助）待用户确认。
+
+### [2026-12-17] [v3.1] P0/P1 审稿意见修订：单评分者披露、a priori 措辞、官方评分器复算、参数分母、测试集选参披露、子表编号
+- 官方 COCO scorer 复算（新增 `scripts/verify_official_scorer.py`，用 `jdk4py` 提供 Java 运行时，pycocoevalcap + Stanford PTBTokenizer）：seed-42 主表 5 系统 × 3 数据集（`outputs/scorer_check.json`）。官方口径 lowercases + removes punctuation，与本地「保留大小写、标点独立」不同。CIDEr（官方 / 本地）：UCM zero 0.167/0.136、linear 0.349/0.330、LoRA AB 0.493/0.503、LoRA ABCD 3.301/2.823、full 4.342/3.635；Sydney 0.087/0.067、0.497/0.393、0.729/0.716、1.768/1.597、2.118/1.867；RSICD 0.088/0.081、0.061/0.066、0.115/0.129、0.703/0.706、0.942/0.969。排序全部不变；LoRA−full 差 1.04/0.35/0.24（本地 0.81/0.27/0.26）。UCM BLEU-4 本地 0.75 / 官方 0.81 → 高值源于模板化参考而非分词 bug；RSICD CIDEr 0.97/0.94 同量级。§3.4 改写（删去「matches the standard PTB tokenisation」错误表述）、§5.1 增「Tokenizer cross-check」段、§7 增可比性局限、§4.1 增 pairwise Jaccard（0.92/0.83/0.82）佐证 RSICD test 参考更分散。
+- 参数计数核实（按 BLIP 配置实例化模型，`BlipConfig.from_pretrained`）：总参数 223,971,644（223.97M）；`text_decoder.cls.predictions` 合计 622,652（transform.dense 589,824 + bias 30,524 + LN 2×768 + transform bias 768），词嵌入投影 23,442,432 与输入 embedding 共享（data_ptr 相同）→ 0.62M 正确，分母为适配后模型（224.0M + LoRA：226.3/227.8/229.9M），5.90M/229.9M=2.57%（占 224M 主干 2.63%）。§3.2 写明分母与 LM head 构成，Table 2 加注释。
+- 单评分者披露：摘要/贡献 3/§2/§3.5/§5.5/§8 全部改为 single-rater (author)，system labels hidden、order shuffled、50 UCM images；Table 6 标题改 single rater；Ethics 改「仅作者评分、无外部参与者、无个人数据」；README 同步。
+- 措辞：pre-specified → a priori criterion；「reference-free metrics」结论收窄为「the two reference-free metrics tested here (CLIPScore and ReconRet)」，§6-4/§7 同步；ReconRet 在 §3.4 明说需测试集图文配对、非严格无参考；「ranks the weakest system」限定为「weakest by CIDEr and by human content score」；38× 限定为 adapter checkpoint（贡献 1/§5.6/§6-1/§8 同步，并说明 merge 后与全模型同大小）；摘要 candidate Spearman 分列 vs total 0.68–0.76 与 vs content 0.70–0.72（CLIPScore 0.46–0.50）；摘要补 few-shot 方向（never leads >0.06, trails ≤0.17）。
+- 测试集选参披露：§3.3 新增段落（Table 3 为 UCM seed-42 test CIDEr、最终 LoRA 配置据此选定、Table 2 的 LoRA 结果可能略偏乐观；其余方法配置在测试前固定）；§7 增对应条目；§6 增第 6 条（配置选择与分词限制可比性）；Table 3 标题加 "used for configuration selection"。
+- P1：标题加 "on BLIP-base"；删除预印本声明行（make_docx_html 支持可选）；§3.3 改为完整句段落；子表编号 Table 5b/6b/6c/6d/7b（export_tables/md2tex/make_docx_html 均支持 `\d+[a-z]?`），正文引用同步为 Tables 5 and 5b、6 and 6b–6d、7 and 7b；TABLES 段说明同步；README 更新（setup 增 jdk4py、脚本清单、Metrics and tokenization 段）。
+- 重建：make_docx_html → convert_doc → clean_docx_meta（新标题）→ fix_docx_pagination（keepNext 17 段 / cantSplit）；Word 统计 pages=20 words=6762 tables=14 shapes=8；逐页目检 p1/p16/p18/p19/p20；一致性校验 153 句 0 缺失、14 表逐格 0 差异、31 文献/8 图注齐；preflight orphan_css_classes 为空。
+- 1 错误自查：md2tex 初始未支持子表编号（正则只匹配 `\d+`）导致 tex 仅 9 表 → 修正正则为 `\d+[a-z]?`，tex 现 14 表。
+- 2 上游回看：主表数值未改动；新增官方口径对照数据与参数核算依据。
+- 3 下游影响：paper/ 同步 docx/DRAFT/TABLES；docs 同步；GitHub 推送并打 tag v1.0-preprint。
+- 4 计划更新：v3.0 → v3.1（状态：P0 全部处理，可上传）。
+- 5 下一步：上传 Research Square（post preprint only，CC BY 4.0）；Funding 声明待用户确认。

@@ -86,10 +86,12 @@ def table_main():
             cd = agg(names, "CIDEr") if len(names) > 1 else (scores(names[0])["CIDEr"], 0.0)
             P("| %s | %s | %s | %s | %s | %s |" % (ds.upper(), label, params, fmt(*b4), fmt(*rl), fmt(*cd)))
     P("")
+    P("Note: percentages are trainable parameters divided by the total parameters of the adapted model (224.0M backbone plus adapters: 226.3M for A+B, 227.8M for A+B+C, 229.9M for A+B+C+D; the linear probe trains a 0.62M subset of the 224.0M model).")
+    P("")
 
 
 def table_e3():
-    P("## Table 3. E3 ablations on UCM (seed 42, test CIDEr; BLEU-4 / ROUGE-L)\n")
+    P("## Table 3. E3 ablations on UCM (seed 42, test CIDEr; BLEU-4 / ROUGE-L; used for configuration selection)\n")
     P("| Ablation | Config | CIDEr | BLEU-4 | ROUGE-L | #Trainable |")
     P("|---|---|---|---|---|---|")
     rows = [
@@ -146,7 +148,7 @@ def table_e4():
 
 def table_e5():
     d = J("e5_transfer.json")["rows"]
-    P("## Table 5. E5 zero-shot transfer and E5b 1-epoch adaptation (test CIDEr)\n")
+    P("## Table 5. E5 zero-shot cross-dataset transfer (test CIDEr, seed 42)\n")
     P("| Transfer | LoRA | Full FT | Target zero-shot | LoRA drop vs source in-domain |")
     P("|---|---|---|---|---|")
     for r in d:
@@ -158,7 +160,7 @@ def table_e5():
         P("| %s → %s | %.4f | %.4f | %.4f | %.0f%% |" % (r["src"].upper(), r["tgt"].upper(), r["CIDEr"], fv, r["zero_target"], drop))
     P("")
     P("Note: transfer rows are single runs (seed 42); the drop is computed against the source model's seed-42 in-domain CIDEr (UCM 2.8232, Sydney 1.5969, RSICD 0.7061).\n")
-    P("E5b (1-epoch LoRA adaptation, lr 1e-3):\n")
+    P("## Table 5b. E5b 1-epoch target-domain LoRA adaptation (test CIDEr, lr 1e-3)\n")
     P("| Direction | Zero-shot transfer | 1 epoch lr 1e-4 | 1 epoch lr 1e-3 | 3 epochs lr 1e-3 | In-domain LoRA |")
     P("|---|---|---|---|---|---|")
     e = lambda n: scores(n)["CIDEr"] if os.path.exists(os.path.join(OUT, "eval_%s_test.json" % n)) else float("nan")
@@ -170,7 +172,7 @@ def table_e5():
 
 def table_e6():
     h = J("human_eval_analysis.json")
-    P("## Table 6. E6 human evaluation (UCM, 50 images × 6 candidates, blind)\n")
+    P("## Table 6. E6 human evaluation (UCM, 50 images × 6 candidates, single rater, labels hidden, order shuffled)\n")
     P("| System | Relevance | Accuracy | Fluency | Avg | Content (rel+acc)/2 |")
     P("|---|---|---|---|---|---|")
     for k in ["zero-shot", "linear", "lora_AB", "lora_ABCD", "full", "neg_mismatch"]:
@@ -178,7 +180,7 @@ def table_e6():
         P("| %s | %.3f | %.3f | %.3f | %.3f | %.3f |" % (k, v["relevance"], v["accuracy"], v["fluency"], v["avg"], v["content"]))
     P("")
     cs = h["candidate_spearman"]
-    P("Candidate-level Spearman (n=300):\n")
+    P("## Table 6b. Candidate-level Spearman correlations with human scores (n = 300)\n")
     P("| Metric | vs human total | vs human content |")
     P("|---|---|---|")
     P("| CIDEr | %.3f | %.3f |" % (cs["CIDEr"]["rho"], cs["content_vs_CIDEr"]["rho"]))
@@ -186,7 +188,7 @@ def table_e6():
     P("| ROUGE-L | %.3f | %.3f |" % (cs["ROUGE-L"]["rho"], cs["content_vs_ROUGE-L"]["rho"]))
     P("| CLIPScore | %.3f | %.3f |" % (cs["CLIPScore"]["rho"], cs["content_vs_CLIPScore"]["rho"]))
     P("")
-    P("System-level Kendall τ (5 systems):\n")
+    P("## Table 6c. System-level Kendall τ (5 systems)\n")
     P("| Metric | vs human total | vs human content |")
     P("|---|---|---|")
     sl = h["system_level"]
@@ -194,7 +196,7 @@ def table_e6():
         P("| %s | %.3f | %.3f |" % (m, sl["5sys_total"][m]["kendall_tau"], sl["5sys_content"][m]["kendall_tau"]))
     P("")
     p = J("e6_perturb_ucm.json")["variants"]
-    P("Perturbation test (UCM, same predictions):\n")
+    P("## Table 6d. Perturbation test on the same UCM predictions\n")
     P("| Variant | CIDEr | CLIPScore | MRR |")
     P("|---|---|---|---|")
     for k in ["base", "trunc", "repeat", "shuffle", "mismatch", "template", "generic", "oracle"]:
@@ -206,7 +208,7 @@ def table_e6():
 def table_e7():
     e = J("efficiency.json")
     b = J("inference_bench.json")
-    P("## Table 7. E7 efficiency\n")
+    P("## Table 7. E7 training efficiency (3 seeds)\n")
     P("| Dataset | Mode | #Trainable | % | Checkpoint (MB) | Peak GPU (GB) | s/epoch | Train (min) |")
     P("|---|---|---|---|---|---|---|---|")
     for k in ["ucm_full", "ucm_lora", "ucm_linear", "sydney_full", "sydney_lora", "sydney_linear", "rsicd_full", "rsicd_lora", "rsicd_linear"]:
@@ -217,7 +219,7 @@ def table_e7():
             k.split("_")[0], k.split("_")[1], v["trainable_M"], v["pct"],
             ("%.1f" % v["ckpt_MB"]) if v["ckpt_MB"] else "-", v["peak_gb"], v["s_per_epoch"], v["train_min"]))
     P("")
-    P("Inference latency (UCM 100 images, batch 16, 256 input, fp16):\n")
+    P("## Table 7b. Inference latency (UCM, 100 images, batch 16, 256 input, fp16)\n")
     P("| Model | beam=3 ms/img | beam=1 ms/img |")
     P("|---|---|---|")
     for k in ["zero-shot", "full", "lora_ABCD", "lora_merged", "linear"]:

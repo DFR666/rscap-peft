@@ -1,0 +1,289 @@
+{
+  "rows": [
+    {
+      "dataset": "ucm",
+      "system": "zero",
+      "official": {
+        "BLEU-4": 0.0348,
+        "ROUGE-L": 0.2253,
+        "CIDEr": 0.1674
+      },
+      "ours": {
+        "BLEU-4": 0.0311,
+        "ROUGE-L": 0.1907,
+        "CIDEr": 0.1364
+      },
+      "delta": {
+        "BLEU-4": 0.0037,
+        "ROUGE-L": 0.0346,
+        "CIDEr": 0.031
+      }
+    },
+    {
+      "dataset": "ucm",
+      "system": "linear_s42",
+      "official": {
+        "BLEU-4": 0.2787,
+        "ROUGE-L": 0.4818,
+        "CIDEr": 0.3485
+      },
+      "ours": {
+        "BLEU-4": 0.2517,
+        "ROUGE-L": 0.4233,
+        "CIDEr": 0.3299
+      },
+      "delta": {
+        "BLEU-4": 0.027,
+        "ROUGE-L": 0.0585,
+        "CIDEr": 0.0186
+      }
+    },
+    {
+      "dataset": "ucm",
+      "system": "lora_AB_s42",
+      "official": {
+        "BLEU-4": 0.2961,
+        "ROUGE-L": 0.5022,
+        "CIDEr": 0.4933
+      },
+      "ours": {
+        "BLEU-4": 0.2698,
+        "ROUGE-L": 0.4417,
+        "CIDEr": 0.5033
+      },
+      "delta": {
+        "BLEU-4": 0.0263,
+        "ROUGE-L": 0.0605,
+        "CIDEr": -0.01
+      }
+    },
+    {
+      "dataset": "ucm",
+      "system": "lora_ABCD_lr1e-3",
+      "official": {
+        "BLEU-4": 0.6879,
+        "ROUGE-L": 0.8158,
+        "CIDEr": 3.3014
+      },
+      "ours": {
+        "BLEU-4": 0.6279,
+        "ROUGE-L": 0.7071,
+        "CIDEr": 2.8232
+      },
+      "delta": {
+        "BLEU-4": 0.06,
+        "ROUGE-L": 0.1087,
+        "CIDEr": 0.4782
+      }
+    },
+    {
+      "dataset": "ucm",
+      "system": "full_s42",
+      "official": {
+        "BLEU-4": 0.8136,
+        "ROUGE-L": 0.8867,
+        "CIDEr": 4.3422
+      },
+      "ours": {
+        "BLEU-4": 0.7518,
+        "ROUGE-L": 0.8204,
+        "CIDEr": 3.6353
+      },
+      "delta": {
+        "BLEU-4": 0.0618,
+        "ROUGE-L": 0.0663,
+        "CIDEr": 0.7069
+      }
+    },
+    {
+      "dataset": "sydney",
+      "system": "zero",
+      "official": {
+        "BLEU-4": 0.0,
+        "ROUGE-L": 0.2266,
+        "CIDEr": 0.0871
+      },
+      "ours": {
+        "BLEU-4": 0.0,
+        "ROUGE-L": 0.1866,
+        "CIDEr": 0.0672
+      },
+      "delta": {
+        "BLEU-4": 0.0,
+        "ROUGE-L": 0.04,
+        "CIDEr": 0.0199
+      }
+    },
+    {
+      "dataset": "sydney",
+      "system": "linear_s42",
+      "official": {
+        "BLEU-4": 0.2524,
+        "ROUGE-L": 0.4527,
+        "CIDEr": 0.4972
+      },
+      "ours": {
+        "BLEU-4": 0.2116,
+        "ROUGE-L": 0.3848,
+        "CIDEr": 0.3927
+      },
+      "delta": {
+        "BLEU-4": 0.0408,
+        "ROUGE-L": 0.0679,
+        "CIDEr": 0.1045
+      }
+    },
+    {
+      "dataset": "sydney",
+      "system": "lora_AB_s42",
+      "official": {
+        "BLEU-4": 0.3502,
+        "ROUGE-L": 0.5675,
+        "CIDEr": 0.7289
+      },
+      "ours": {
+        "BLEU-4": 0.328,
+        "ROUGE-L": 0.5008,
+        "CIDEr": 0.7161
+      },
+      "delta": {
+        "BLEU-4": 0.0222,
+        "ROUGE-L": 0.0667,
+        "CIDEr": 0.0128
+      }
+    },
+    {
+      "dataset": "sydney",
+      "system": "lora_ABCD_s42",
+      "official": {
+        "BLEU-4": 0.4725,
+        "ROUGE-L": 0.6588,
+        "CIDEr": 1.7676
+      },
+      "ours": {
+        "BLEU-4": 0.4342,
+        "ROUGE-L": 0.5703,
+        "CIDEr": 1.5969
+      },
+      "delta": {
+        "BLEU-4": 0.0383,
+        "ROUGE-L": 0.0885,
+        "CIDEr": 0.1707
+      }
+    },
+    {
+      "dataset": "sydney",
+      "system": "full_s42",
+      "official": {
+        "BLEU-4": 0.5381,
+        "ROUGE-L": 0.6959,
+        "CIDEr": 2.1184
+      },
+      "ours": {
+        "BLEU-4": 0.4896,
+        "ROUGE-L": 0.6546,
+        "CIDEr": 1.8666
+      },
+      "delta": {
+        "BLEU-4": 0.0485,
+        "ROUGE-L": 0.0413,
+        "CIDEr": 0.2518
+      }
+    },
+    {
+      "dataset": "rsicd",
+      "system": "zero",
+      "official": {
+        "BLEU-4": 0.0205,
+        "ROUGE-L": 0.2025,
+        "CIDEr": 0.0876
+      },
+      "ours": {
+        "BLEU-4": 0.0189,
+        "ROUGE-L": 0.1903,
+        "CIDEr": 0.0812
+      },
+      "delta": {
+        "BLEU-4": 0.0016,
+        "ROUGE-L": 0.0122,
+        "CIDEr": 0.0064
+      }
+    },
+    {
+      "dataset": "rsicd",
+      "system": "linear_s42",
+      "official": {
+        "BLEU-4": 0.1035,
+        "ROUGE-L": 0.3154,
+        "CIDEr": 0.0609
+      },
+      "ours": {
+        "BLEU-4": 0.1035,
+        "ROUGE-L": 0.3043,
+        "CIDEr": 0.0664
+      },
+      "delta": {
+        "BLEU-4": 0.0,
+        "ROUGE-L": 0.0111,
+        "CIDEr": -0.0055
+      }
+    },
+    {
+      "dataset": "rsicd",
+      "system": "lora_AB_s42",
+      "official": {
+        "BLEU-4": 0.1315,
+        "ROUGE-L": 0.3413,
+        "CIDEr": 0.1151
+      },
+      "ours": {
+        "BLEU-4": 0.131,
+        "ROUGE-L": 0.3284,
+        "CIDEr": 0.1288
+      },
+      "delta": {
+        "BLEU-4": 0.0005,
+        "ROUGE-L": 0.0129,
+        "CIDEr": -0.0137
+      }
+    },
+    {
+      "dataset": "rsicd",
+      "system": "lora_ABCD_s42",
+      "official": {
+        "BLEU-4": 0.2461,
+        "ROUGE-L": 0.4736,
+        "CIDEr": 0.7033
+      },
+      "ours": {
+        "BLEU-4": 0.2459,
+        "ROUGE-L": 0.4494,
+        "CIDEr": 0.7061
+      },
+      "delta": {
+        "BLEU-4": 0.0002,
+        "ROUGE-L": 0.0242,
+        "CIDEr": -0.0028
+      }
+    },
+    {
+      "dataset": "rsicd",
+      "system": "full_s42",
+      "official": {
+        "BLEU-4": 0.3328,
+        "ROUGE-L": 0.5142,
+        "CIDEr": 0.9421
+      },
+      "ours": {
+        "BLEU-4": 0.3399,
+        "ROUGE-L": 0.5586,
+        "CIDEr": 0.9691
+      },
+      "delta": {
+        "BLEU-4": -0.0071,
+        "ROUGE-L": -0.0444,
+        "CIDEr": -0.027
+      }
+    }
+  ]
+}

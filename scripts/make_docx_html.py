@@ -25,7 +25,6 @@ p.title { font-family: "SimHei", "Arial", sans-serif; font-size: 17pt; font-weig
 p.authors { font-size: 12pt; text-align: center; margin: 0 0 4pt 0; }
 p.affil { font-size: 10.5pt; text-align: center; margin: 0 0 2pt 0; }
 p.corr { font-size: 10pt; text-align: center; margin: 0 0 2pt 0; }
-p.preprint { font-size: 9.5pt; font-style: italic; text-align: center; color: #555555; margin: 6pt 0 0 0; }
 h2 { font-family: "SimHei", "Arial", sans-serif; font-size: 13pt; font-weight: bold; margin: 14pt 0 6pt 0; }
 h3 { font-family: "SimHei", "Arial", sans-serif; font-size: 11.5pt; font-weight: bold; margin: 10pt 0 4pt 0; }
 p { margin: 0 0 6pt 0; text-align: justify; }
@@ -38,7 +37,6 @@ table.tbl td { border-bottom: 0.4pt solid #cccccc; padding: 2.2pt 4pt; text-alig
 table.tbl tr:last-child td { border-bottom: 1.2pt solid #1a1a1a; }
 table.tbl.wide { font-size: 7pt; }
 table.tbl.wide th, table.tbl.wide td { padding: 2pt 3pt; }
-p.tblsub { font-size: 8.5pt; font-weight: bold; margin: 4pt 0 3pt 0; }
 p.tblnote { font-size: 8.5pt; margin: 2pt 0 8pt 0; text-align: left; }
 p.fig { text-align: center; margin: 10pt 0 2pt 0; }
 p.figcap { font-size: 9.5pt; text-align: center; margin: 0 0 12pt 0; }
@@ -83,7 +81,7 @@ def parse_tables():
     i = 0
     while i < len(lines):
         line = lines[i]
-        m = re.match(r"^## (Table \d+\. .*)$", line)
+        m = re.match(r"^## (Table \d+[a-z]?\. .*)$", line)
         if m:
             cap = m.group(1)
             i += 1
@@ -141,16 +139,18 @@ def build_html():
     authors_raw = hl[1]
     affil = hl[2].replace("^1 ", "")
     corr = hl[3].lstrip("\\* ").replace("\\*", "*")
-    preprint = hl[4].strip("*")
+    preprint = hl[4].strip("*") if len(hl) > 4 else ""
     authors_html = re.sub(r"\*\*(.+?)\*\*", r"\1", authors_raw)
     authors_html = authors_html.replace("^1,\\*", "<sup>1,*</sup>").replace("\\*", "*")
-    head_html = "\n".join([
+    head_parts = [
         '<p class="title">%s</p>' % H.escape(title),
         '<p class="authors">%s</p>' % authors_html,
         '<p class="affil"><sup>1</sup> %s</p>' % H.escape(affil),
         '<p class="corr">%s</p>' % H.escape(corr),
-        '<p class="preprint">%s</p>' % H.escape(preprint),
-    ])
+    ]
+    if preprint:
+        head_parts.append('<p class="preprint">%s</p>' % H.escape(preprint))
+    head_html = "\n".join(head_parts)
 
     # replace Tables section body with placeholder
     tables = parse_tables()

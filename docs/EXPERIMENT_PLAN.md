@@ -1,6 +1,6 @@
 # B3 实验方案：小规模视觉-语言模型的遥感图像描述参数高效微调与无参考评估
 
-- 版本：v3.0（第二轮上传前复核：逐句/逐格/图哈希一致性验证通过；措辞 precision 修正、美式拼写统一、Table 8 列定义与 Table 9 diff 说明；Word 稿 19 页 5919 词 14 表 8 图）
+- 版本：v3.1（P0/P1 审稿意见修订：单评分者披露、a priori、官方 COCO scorer 复算与分词局限、参数分母与 LM head 说明、测试集选参披露、结论收窄为两指标、adapter checkpoint 限定、子表 5b/6b–6d/7b 编号、标题加 on BLIP-base；docx 20 页 6762 词 14 表 8 图；tag v1.0-preprint）
 - 日期：2026-12-15（v1.0 初稿；v1.1 G-1；v1.2/v1.3 E0 环境；v1.4 E0 完成；v1.5 E1 分词口径修订；v1.6 RSICD 官方标注重建；v1.7 早停修订；v1.8 E2 结论与 LoRA 超参修订；v1.9 RSICD 诊断与 E6 预试；v2.0 E3 网格与最终配置；v2.1 E6 人工评测与 G6 判定、E8/显著性/扰动提前工作；v2.2 E2 正式结论与 E5 结果；v2.3 E4 少样本与 E7 推理延迟；v2.4 E5b 目标域适配；v2.5 写作整理与 E6 扩展分析；v2.6 写作侧收尾；v2.7 预印本格式与引用核实；v2.8 Word 投稿稿与图件修正）
 - 选题：B3（来自 `output/research-explorer/.../research_exploration.md`；其余 10 个方向保留未动）
 - 条件约束：RTX 4060 Laptop 8GB；公开数据集；时间充足；目标中科院三/四区 SCI
@@ -384,6 +384,7 @@ rscap-peft/
 
 ## 13. Changelog
 
+- **v3.1（2026-12-17）** P0/P1 修订：官方 COCO scorer 复算（jdk4py；`verify_official_scorer.py`，`outputs/scorer_check.json`）——排序全不变，UCM full CIDEr 官方 4.34 vs 本地 3.64、RSICD 0.94 vs 0.97，LoRA−full 差 1.04/0.35/0.24 vs 0.81/0.27/0.26；参数核算（BLIP 223.97M，LM head 622,652 含 transform 589,824、词嵌入 23.4M 共享冻结，% 分母为适配后 229.9M）；blind→single-rater (author)（摘要/贡献/§2/§3.5/§5.5/§8/Table 6）；pre-specified→a priori；结论收窄为「两个被测指标」；38× 限 adapter checkpoint；摘要 Spearman 分列 total/content 并补 few-shot 方向；§3.3 改散文并披露 UCM seed-42 test 选参；§3.4 明说 ReconRet 需配对数据、删去错误的分词等同表述；§4.1 增 Jaccard；§7 增 4 条局限；子表 5b/6b–6d/7b；标题加 on BLIP-base；删预印本声明行。
 - **v3.0（2026-12-17）** 第二轮上传前复核：DRAFT 130 句与 docx 逐句 0 缺失、14 表逐格 0 差异、31 文献/8 图注齐、内嵌图 MD5 与最新图一致；"reverses the system ranking"→"ranks the weakest system (zero-shot) first"（4 处）、§8 "recovers most"→"recovers 59–72%"、"pre-registered"→"pre-specified"；英式拼写 behaviour/colour/tokenisation/normalisation 统一为美式；Table 8 增列定义注释、Table 9 标题补 diff = A − B；Word 19 页 5919 词 14 表 8 图，目检 p14/p18/p19 通过。
 - **v2.9（2026-12-17）** 上传前核查：`parse_tables()` 只取每节首个表格块导致 Word 稿缺 Table 3 注、Table 5 的 E5b 子表、Table 6 的 Spearman/Kendall/扰动 3 个子表、Table 7 推理延迟子表 → 重写为顺序解析（14 表 + 7 条表注/小标题）；修 "100%%"→"100%"、Table 5 列名 "vs source in-domain" + seed-42 表注；正文修正：0.02–0.06→0.03–0.09、in-domain 口径与 85%/80% 说明、bootstrap 区分 3-seed 均值差与 seed-42 配对差、摘要 59–72% 替代 "most of the gap"、"statistically indistinguishable" 改 "within seed variance"、rater reliability 措辞、0.750/0.753 口径、"no early stopping" 矛盾表述、Sydney→RSICD 余量说明；新增 `fix_docx_pagination.py`（keepNext 22 段 / cantSplit 144 行）+ 行距/表距微调 → 19 页 5837 词 14 表 8 图，逐页目检通过。
 - **v2.8（2026-12-17）** Word 投稿稿：`output/paper/RSCap-PEFT_ResearchSquare_manuscript.docx`（A4 18 页 5534 词，9 表 8 图，页脚页码；构建 `make_docx_html.py` → convert_doc → `clean_docx_meta.py`）；图件重叠修正（e3_rank/e3_lr/perturb/train_curves）；`check_refs.py` 补 BLIP-2 引用，31↔31 一致；GitHub db6bf06。

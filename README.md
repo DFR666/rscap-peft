@@ -12,7 +12,8 @@ BLIP-base (224M) on UCM-Captions, Sydney-Captions and RSICD:
    target adaptation; efficiency (parameters, memory, checkpoint size, latency).
 2. **Evaluation study**: reference-free metrics (CLIPScore, retrieval-based
    ReconRet) vs reference-based metrics (CIDEr, BLEU-4, ROUGE-L) on 300
-   human-rated captions (50 UCM images x 6 candidates, blind), a controlled
+   captions from 50 UCM images (6 candidates each, single rater — the author —
+   with system labels hidden and order shuffled), a controlled
    perturbation test (truncation, duplication, shuffling, mismatch, template,
    generic captions), caption-length/repetition bias analysis and a
    cross-dataset system-level meta-analysis.
@@ -39,6 +40,9 @@ pycocoevalcap, scipy, matplotlib (for figures).
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install torch transformers peft accelerate datasets einops pycocoevalcap pyyaml scipy matplotlib
 ```
+
+For the official-scorer cross-check (`scripts/verify_official_scorer.py`) also
+install the portable Java runtime: `.venv/Scripts/python.exe -m pip install jdk4py`.
 
 All commands below use `.venv\Scripts\python.exe` on Windows.
 
@@ -95,21 +99,38 @@ scripts/bench_inference.py       E7 inference latency (GPU)
 scripts/error_analysis.py        E8 error/style profile per dataset
 scripts/significance.py          paired bootstrap on per-image CIDEr
 scripts/qualitative_cases.py     E8 examples -> ../output/paper/CASES.md
-scripts/make_human_eval.py       E6 blind human-evaluation package
+scripts/make_human_eval.py       E6 human-evaluation package (labels hidden, order shuffled)
 scripts/human_eval_analysis.py   E6 human-score correlations
 scripts/e6_perturbation.py       E6 perturbation test
 scripts/e6_length_bias.py        E6 length/repetition bias
 scripts/e6_system_meta.py        E6 cross-dataset system-level meta-analysis
 scripts/compute_ref_free.py      CLIPScore / ReconRet for prediction files
 scripts/check_refs.py            in-text citations vs reference list consistency
+scripts/verify_official_scorer.py rescore seed-42 systems with the official COCO-caption
+                                 scorer (pycocoevalcap + Java PTBTokenizer via jdk4py)
 scripts/make_docx_html.py        manuscript -> HTML (title page, 14 tables, 8 figures)
 scripts/clean_docx_meta.py       strip converter-added hidden custom properties
 scripts/fix_docx_pagination.py   keep table captions/lead-ins/figures with their blocks
 ```
 
 The submission manuscript is `paper/RSCap-PEFT_ResearchSquare_manuscript.docx`
-(19 pages, A4, 9 numbered tables with sub-tables, 8 figures, page numbers)
-built from `paper/DRAFT.md` and `paper/TABLES.md` via `make_docx_html.py`.
+(19 pages, A4, Tables 1-9 with sub-tables 5b, 6b-6d, 7b, 8 figures, page
+numbers) built from `paper/DRAFT.md` and `paper/TABLES.md` via
+`make_docx_html.py`.
+
+## Metrics and tokenization
+
+Reference-based scores use a pure-Python PTB-style normalization (punctuation
+detached, case preserved). This differs from the COCO-caption default
+(Stanford PTBTokenizer, which lowercases and removes punctuation), so absolute
+values are not directly comparable to papers using the official scorer.
+`scripts/verify_official_scorer.py` rescored the seed-42 main-table systems
+with the official pipeline (`outputs/scorer_check.json`): all rankings are
+unchanged, UCM full-FT CIDEr is 3.64 (ours) vs 4.34 (official), RSICD 0.97 vs
+0.94, and the LoRA-full gap is 0.81/0.27/0.26 (ours) vs 1.04/0.35/0.24
+(official) on UCM/Sydney/RSICD. Parameter percentages in the tables are
+trainable parameters over the adapted model (224.0M backbone plus adapters;
+229.9M for A+B+C+D, i.e. 5.90M = 2.57%).
 
 ## Main results (test CIDEr, 3 seeds mean)
 
@@ -121,11 +142,12 @@ built from `paper/DRAFT.md` and `paper/TABLES.md` via `make_docx_html.py`.
 | **LoRA A+B+C+D, lr 1e-3 (5.90M, 2.57%)** | **2.6406** | **1.3404** | **0.5856** |
 | full fine-tuning (224M) | 3.6663 | 2.0376 | 0.9850 |
 
-LoRA checkpoint 23.6 MB vs 895.9 MB (full), peak training memory 3.09 GB vs
-5.43 GB. Few-shot on UCM shows no LoRA advantage at 1-10% data; cross-dataset
-transfer drops 52-95%; 1-epoch adaptation recovers 85% for RSICD->UCM only.
-Reference-free metrics (CLIPScore) are insensitive to repetition errors
-(ρ = 0.06 with human fluency) and can reverse system rankings on UCM.
+LoRA adapter checkpoint 23.6 MB vs 895.9 MB (full; the merged deployment has
+the full backbone size), peak training memory 3.09 GB vs 5.43 GB. Few-shot on
+UCM shows no LoRA advantage at 1-10% data; cross-dataset transfer drops 52-95%;
+1-epoch adaptation recovers 85% for RSICD->UCM only. Reference-free metrics
+(CLIPScore) are insensitive to repetition errors (ρ = 0.06 with human fluency)
+and can rank the weakest system first on UCM.
 
 ## Status
 

@@ -47,7 +47,7 @@ RSICD & Full fine-tuning & 224M (100\%) & 0.3463  $\pm$  0.0067 & 0.5610  $\pm$ 
 
 \begin{table}[t]
 \centering
-\caption{E3 ablations on UCM (seed 42, test CIDEr; BLEU-4 / ROUGE-L)}
+\caption{E3 ablations on UCM (seed 42, test CIDEr; BLEU-4 / ROUGE-L; used for configuration selection)}
 \label{tab:t3}
 \small
 \begin{tabular}{lccccc}
@@ -100,7 +100,7 @@ Ratio (n\_train) & LoRA ABCD & Full FT & Linear & LoRA - full \\
 
 \begin{table}[t]
 \centering
-\caption{E5 zero-shot transfer and E5b 1-epoch adaptation (test CIDEr)}
+\caption{E5 zero-shot cross-dataset transfer (test CIDEr, seed 42)}
 \label{tab:t5}
 \small
 \begin{tabular}{lcccc}
@@ -119,7 +119,22 @@ UCM  $\to$  SYDNEY & 0.2759 & 0.3277 & 0.0672 & 90\% \\
 
 \begin{table}[t]
 \centering
-\caption{E6 human evaluation (UCM, 50 images × 6 candidates, blind)}
+\caption{E5b 1-epoch target-domain LoRA adaptation (test CIDEr, lr 1e-3)}
+\label{tab:t5b}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Direction & Zero-shot transfer & 1 epoch lr 1e-4 & 1 epoch lr 1e-3 & 3 epochs lr 1e-3 & In-domain LoRA \\
+\midrule
+RSICD  $\to$  UCM & 0.3412 & 0.1568 & 2.2487 & - & 2.6406 \\
+UCM  $\to$  RSICD & 0.1474 & 0.0432 & 0.1594 & 0.1406 & 0.5856 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E6 human evaluation (UCM, 50 images × 6 candidates, single rater, labels hidden, order shuffled)}
 \label{tab:t6}
 \small
 \begin{tabular}{lccccc}
@@ -138,7 +153,62 @@ neg\_mismatch & 1.220 & 1.180 & 4.860 & 2.420 & 1.200 \\
 
 \begin{table}[t]
 \centering
-\caption{E7 efficiency}
+\caption{Candidate-level Spearman correlations with human scores (n = 300)}
+\label{tab:t6b}
+\small
+\begin{tabular}{lcc}
+\toprule
+Metric & vs human total & vs human content \\
+\midrule
+CIDEr & 0.756 & 0.699 \\
+BLEU-4 & 0.678 & 0.720 \\
+ROUGE-L & 0.677 & 0.696 \\
+CLIPScore & 0.501 & 0.462 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{System-level Kendall τ (5 systems)}
+\label{tab:t6c}
+\small
+\begin{tabular}{lcc}
+\toprule
+Metric & vs human total & vs human content \\
+\midrule
+CIDEr & 0.400 & 1.000 \\
+BLEU-4 & 0.400 & 1.000 \\
+ROUGE-L & 0.400 & 1.000 \\
+CLIPScore & 0.527 & -0.105 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Perturbation test on the same UCM predictions}
+\label{tab:t6d}
+\small
+\begin{tabular}{lccc}
+\toprule
+Variant & CIDEr & CLIPScore & MRR \\
+\midrule
+base & 3.6353 & 0.7244 & 0.2525 \\
+trunc & 1.1968 & 0.6880 & 0.2187 \\
+repeat & 0.3459 & 0.7177 & 0.2510 \\
+shuffle & 1.4319 & 0.6932 & 0.2160 \\
+mismatch & 0.1579 & 0.5554 & 0.0239 \\
+template & 0.1104 & 0.6310 & 0.0282 \\
+generic & 0.0152 & 0.6101 & 0.0282 \\
+oracle & 4.8372 & 0.7307 & 0.2525 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{E7 training efficiency (3 seeds)}
 \label{tab:t7}
 \small
 \begin{tabular}{lccccccc}
@@ -154,6 +224,24 @@ sydney & linear & 0.62M & 0.276 & 895.9 & 1.55 & 5.8 & 1.5 \\
 rsicd & full & 224.00M & 100.000 & 895.9 & 5.43 & 207.8 & 51.9 \\
 rsicd & lora & 5.90M & 2.566 & 23.6 & 3.09 & 258.1 & 64.5 \\
 rsicd & linear & 0.62M & 0.276 & 895.9 & 1.55 & 95.0 & 23.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Inference latency (UCM, 100 images, batch 16, 256 input, fp16)}
+\label{tab:t7b}
+\small
+\begin{tabular}{lcc}
+\toprule
+Model & beam=3 ms/img & beam=1 ms/img \\
+\midrule
+zero-shot & 45.8 & 26.9 \\
+full & 49.5 & 29.8 \\
+lora\_ABCD & 80.4 & 49.5 \\
+lora\_merged & 52.9 & 29.9 \\
+linear & 60.8 & 37.3 \\
 \bottomrule
 \end{tabular}
 \end{table}

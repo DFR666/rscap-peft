@@ -1,12 +1,10 @@
-# When Does Parameter-Efficient Fine-Tuning Pay Off for Remote Sensing Image Captioning? A LoRA Study with Reference-Based and Reference-Free Evaluation
+# When Does Parameter-Efficient Fine-Tuning Pay Off for Remote Sensing Image Captioning? A LoRA Study on BLIP-base with Reference-Based and Reference-Free Evaluation
 
 **Fengrui Dong**^1,\*
 
 ^1 Shandong Agricultural University, Tai'an, Shandong, China
 
 \* Corresponding author: Fengrui Dong (2787840694@qq.com); ORCID: https://orcid.org/0009-0003-2466-3765
-
-*Preprint prepared for Research Square (not peer reviewed).*
 
 ---
 
@@ -21,20 +19,23 @@ regimes: full fine-tuning, LoRA, and a linear probe. LoRA on all decoder
 self-attention, cross-attention, feed-forward and vision blocks (A+B+C+D, r=16,
 2.57% trainable parameters) reaches test CIDEr of 2.64/1.34/0.59 on
 UCM/Sydney/RSICD versus 3.67/2.04/0.99 for full fine-tuning — recovering
-59–72% of full fine-tuning CIDEr at 38× smaller checkpoints and 3.09 GB vs
-5.43 GB peak training memory — but it brings no few-shot advantage: at 1–10%
-of UCM training data LoRA and full fine-tuning differ by at most 0.17 CIDEr,
-within seed variance. We further conduct a reference-free evaluation study
-(CLIPScore and retrieval-based ReconRet) with a 300-caption blind human
-evaluation and a controlled perturbation test. Reference-based metrics rank
-candidates and systems consistently with human content judgements (candidate
-Spearman 0.68–0.76; system Kendall τ = 1.0 on human content scores), whereas
-CLIPScore is insensitive to fluency/repetition errors (ρ = 0.06 with human
-fluency; −0.007 CLIPScore change under sentence duplication vs −3.29 CIDEr) and
-ranks the weakest system (zero-shot) first on UCM (τ = −0.11). Our results show that
-reference-free metrics are not yet a substitute for reference-based evaluation
-in RS captioning model selection, and we release the protocol, predictions and
-evaluation package.
+59–72% of full fine-tuning CIDEr at 38× smaller adapter checkpoints and
+3.09 GB vs 5.43 GB peak training memory — but it brings no few-shot advantage:
+at 1–10% of UCM training data LoRA never leads by more than 0.06 CIDEr and
+trails by up to 0.17, within seed variance. We further evaluate two
+reference-free metrics (CLIPScore and a retrieval-based score, ReconRet)
+against a single-rater (author) evaluation of 300 captions from 50 UCM images
+with system labels hidden and order shuffled, and a controlled perturbation
+test. Reference-based metrics rank candidates and systems consistently with
+human content judgements (candidate Spearman 0.68–0.76 with the overall human
+score and 0.70–0.72 with the content score, vs 0.46–0.50 for CLIPScore; system
+Kendall τ = 1.0 on human content scores), whereas CLIPScore is insensitive to
+fluency/repetition errors (ρ = 0.06 with human fluency; −0.007 CLIPScore change
+under sentence duplication vs −3.29 CIDEr) and ranks zero-shot — the weakest
+system by CIDEr and by human content score — first on UCM (τ = −0.11). The two
+reference-free metrics tested here are not yet a substitute for
+reference-based evaluation in RS captioning model selection, and we release
+the protocol, predictions and evaluation package.
 
 **Keywords:** remote sensing image captioning; parameter-efficient fine-tuning; LoRA; vision-language model; BLIP; reference-free evaluation; CLIPScore; human evaluation
 
@@ -65,19 +66,22 @@ remain open for RS captioning:
    and RSICD with 3 seeds and a fixed evaluation protocol; we identify the
    decoder cross-attention (B) as the main contributor, and show that
    A+B+C+D LoRA (2.57% parameters) reaches 72%/66%/59% of full-FT CIDEr on the
-   three datasets while reducing checkpoint size 38× (23.6 MB vs 895.9 MB).
+   three datasets while reducing the adapter checkpoint size 38× (23.6 MB vs
+   895.9 MB; after merging, the deployed model has the full backbone size).
 2. A negative few-shot result: on UCM, LoRA has no advantage over full
    fine-tuning at 1–10% training data (it never leads by more than 0.06 CIDEr
    and trails by up to 0.17), and a cross-dataset study showing that transfer
    drops 52–95% relative to the source model's in-domain CIDEr, with 1-epoch
    target adaptation recovering 85% of the in-domain mean only on the easier
    target (UCM).
-3. A reference-free meta-evaluation with a blind 300-caption human evaluation
-   and a controlled perturbation test showing that CLIPScore is blind to
-   repetition/fluency errors (ρ = 0.06 with human fluency; −0.007 under
-   sentence duplication vs −3.29 CIDEr) and ranks the weakest system (zero-shot)
-   first on UCM (Kendall τ = −0.105 vs human content scores; reference-based metrics reach
-   τ = 1.0).
+3. A reference-free meta-evaluation with a single-rater (author) evaluation of
+   300 captions (50 UCM images; system labels hidden, order shuffled) and a
+   controlled perturbation test showing that, of the two reference-free metrics
+   tested (CLIPScore and ReconRet), CLIPScore is blind to repetition/fluency
+   errors (ρ = 0.06 with human fluency; −0.007 under sentence duplication vs
+   −3.29 CIDEr) and ranks zero-shot — the weakest system by CIDEr and by human
+   content score — first on UCM (Kendall τ = −0.105 vs human content scores;
+   reference-based metrics reach τ = 1.0).
 4. Released code, predictions, human-evaluation package and all result tables
    for reproducibility.
 
@@ -121,8 +125,9 @@ finer-grained evaluation benchmarks. Yet there is little evidence on whether
 existing reference-free metrics can act as *model-selection proxies* for
 small, PEFT-tuned RS captioners, and whether they are robust to the
 repetition, template and fluency errors that are common in low-resource
-training. Our work addresses this gap with a blind human evaluation and a
-controlled perturbation test rather than proposing another metric.
+training. Our work addresses this gap with a single-rater (author) evaluation
+with hidden system labels and a controlled perturbation test rather than
+proposing another metric.
 
 ## 3. Methods
 
@@ -141,38 +146,60 @@ LoRA (rank r, scale α, dropout 0.05) is injected into four module groups:
 - **C**: text-decoder feed-forward `fc1/fc2`;
 - **D**: vision-encoder `query/key/value` and `fc1/fc2`.
 
-All backbone weights are frozen; only LoRA parameters (and biases/LayerNorm if
-`train_head` is enabled) are trainable. With r=16, α=32: A and B are 1.18M each,
-A+B 2.36M (1.04%), A+B+C 3.83M (1.68%), A+B+C+D 5.90M (2.57%), and the LM head
-adds 0.62M (2.84% total).
+All backbone weights are frozen; only LoRA parameters (and, when `train_head`
+is enabled, the non-embedding parameters of the MLM output head) are trainable.
+With r=16, α=32, A and B have 1.18M trainable parameters each, A+B 2.36M,
+A+B+C 3.83M and A+B+C+D 5.90M. Percentages are trainable parameters over the
+total size of the adapted model (backbone plus adapters): 1.04%, 1.68% and
+2.57%, i.e. 5.90M of 229.9M for A+B+C+D (2.63% of the 224M backbone alone).
+Unfreezing the MLM output head (`text_decoder.cls.predictions`) adds 0.62M —
+its dense transform, LayerNorm and output bias; the 23.4M word-embedding
+projection is tied to the input embeddings and stays frozen — for 2.84% in
+total.
 
 ### 3.3 Training protocol
-- Optimizer AdamW; LoRA lr 1e-3, weight decay 0.01; full FT lr 2e-5, weight
-  decay 0.05; linear probe lr 1e-4 (only the LM head is trainable, 0.62M).
-- 15 epochs, cosine schedule with 5% warmup, batch size 8 with gradient
-  accumulation 4 (effective 32), fp16 mixed precision.
-- Model selection: best validation CIDEr with greedy decoding (early-stopping
-  patience 15, not reached within 15 epochs); test evaluation with beam size 3.
-- All runs use 3 seeds (42, 1024, 2026); we report mean ± sd.
+We optimize all models with AdamW for 15 epochs using a cosine schedule with 5%
+warmup, a batch size of 8 with gradient accumulation 4 (effective batch 32),
+and fp16 mixed precision. The learning rate is 1e-3 for LoRA (weight decay
+0.01), 2e-5 for full fine-tuning (weight decay 0.05) and 1e-4 for the linear
+probe, which trains only the 0.62M-parameter MLM head. We keep the checkpoint
+with the best validation CIDEr under greedy decoding (early-stopping patience
+15, never reached within 15 epochs) and evaluate it on the test split with beam
+size 3. Every configuration is run with three seeds (42, 1024, 2026) and we
+report mean ± sd.
+
+The placement, rank and learning-rate ablations in Section 5.2 (Table 3) are
+single-seed runs (seed 42) scored on the UCM test split, and the final LoRA
+configuration (A+B+C+D, r=16, lr 1e-3) was selected on that basis. The LoRA
+results in Table 2 may therefore be mildly optimistic compared with a
+validation-selected configuration; the full-fine-tuning, linear-probe and
+LoRA A+B configurations were fixed before the test evaluation.
 
 ### 3.4 Metrics and tokenization
 Reference-based metrics (BLEU-4, ROUGE-L, CIDEr) are computed with
-pycocoevalcap after a pure-Python PTB-style normalization (punctuation
-detached, case preserved), which matches the standard PTB tokenization used by
-the Java scorer without requiring Java. Reference-free metrics: CLIPScore
-(CLIP ViT-B/32; Radford et al., 2021; 2.5·max(cos,0), 224 input, no prompt
-prefix) and ReconRet
-(caption-to-image retrieval in the test gallery: MRR, Recall@1/5/10; gallery
-size differs per dataset, so R@k is only compared within a dataset).
+pycocoevalcap after a pure-Python PTB-style normalization that detaches
+punctuation and preserves case. This differs from the COCO-caption default
+(Stanford PTBTokenizer), which lowercases and removes punctuation; Section 5.1
+reports a cross-check with that official pipeline and Section 7 discusses the
+comparability of absolute values. CLIPScore is computed with CLIP ViT-B/32
+(Radford et al., 2021; 2.5·max(cos,0), 224 input, no prompt prefix). ReconRet is
+a retrieval-based score: each caption is matched against all images of the test
+split and scored by the rank of its ground-truth image (MRR, Recall@1/5/10).
+ReconRet therefore uses the ground-truth image–caption pairing of the test
+set: it needs no reference caption, but it does require paired test data and is
+not a purely image-only reference-free metric. Gallery size differs per
+dataset, so R@k is only compared within a dataset.
 
 ### 3.5 Human evaluation protocol
 For UCM we sample 50 test images (seed 2026) and, for each image, 6 candidate
 captions: one from each of zero-shot, linear probe, LoRA A+B, LoRA A+B+C+D and
 full fine-tuning, plus one mismatch negative (the caption of a different image
-from full FT). Order is shuffled per image and system identity is hidden. A
-rater scores relevance, accuracy and fluency on 1–5 scales independently
-(1 = completely wrong/unreadable, 5 = fully correct and natural); the mismatch
-negative serves as a quality check.
+from full FT). Candidate order is shuffled per image and system identity is
+hidden. The author served as the single rater, scoring relevance, accuracy and
+fluency on 1–5 scales independently (1 = completely wrong/unreadable, 5 = fully
+correct and natural) without access to system labels; the mismatch negative
+serves as a quality check. All 300 candidates were scored and 181 free-text
+notes were recorded; inter-rater agreement was not measured (Section 7).
 
 ## 4. Experimental setup
 
@@ -184,7 +211,10 @@ mirror contains 613 images, whereas the original release reported 889 images
 has 5 reference captions (Table 1). Note that RSICD test captions are longer
 (12.4 words on average vs 11.2 predicted by our full-FT model) and more
 dispersed than validation captions: leave-one-out CIDEr among references is
-7.42 / 4.63 / 3.49 on train / val / test, which explains why absolute test
+7.42 / 4.63 / 3.49 on train / val / test (computed with our tokenization), and
+the mean pairwise Jaccard overlap between the five references of an image falls
+from 0.92 (train) to 0.83 (val) and 0.82 (test), confirming that the test
+references are intrinsically more diverse. This explains why absolute test
 scores are lower than validation scores for all methods.
 
 ### 4.2 Implementation details
@@ -206,12 +236,24 @@ paired bootstrap p = 0.001). Sydney: 0.067 / 0.327 / 0.749 /
 **1.340 ± 0.267** / 2.038 ± 0.155 (mean gap 0.697; seed-42 pair: 0.270, 95% CI
 −0.045 to 0.563, p = 0.088, n = 58 test images). RSICD: 0.081 / 0.073 / 0.142 /
 **0.586 ± 0.168** / 0.985 ± 0.016 (mean gap 0.399). LoRA therefore meets our
-pre-specified criterion (gap ≤ 1.5 CIDEr, ≤ 5% trainable parameters) on all
-three datasets, at 2.57% parameters and 38× smaller checkpoints. The linear
-probe barely improves over zero-shot on RSICD (0.073 vs 0.081), showing that
-adapting only the output head cannot align vision and language features.
+a priori criterion (gap ≤ 1.5 CIDEr, ≤ 5% trainable parameters) on all
+three datasets, at 2.57% parameters and 38× smaller adapter checkpoints. The
+linear probe barely improves over zero-shot on RSICD (0.073 vs 0.081), showing
+that adapting only the output head cannot align vision and language features.
 
-### 5.2 LoRA ablation (Table 3, UCM seed 42)
+**Tokenizer cross-check.** To test whether the choice of tokenization drives
+these conclusions, we rescored the seed-42 main-table systems with the official
+COCO-caption pipeline (pycocoevalcap with the Stanford PTBTokenizer, which
+lowercases and removes punctuation; `scripts/verify_official_scorer.py`).
+CIDEr for zero-shot / linear / LoRA A+B / LoRA A+B+C+D / full FT becomes
+0.17 / 0.35 / 0.49 / 3.30 / 4.34 on UCM, 0.09 / 0.50 / 0.73 / 1.77 / 2.12 on
+Sydney and 0.09 / 0.06 / 0.12 / 0.70 / 0.94 on RSICD. All rankings are
+unchanged, and the LoRA–full gap is 1.04 / 0.35 / 0.24 (ours: 0.81 / 0.27 /
+0.26). Absolute values shift by up to +0.71 CIDEr on UCM (full FT 4.34 vs
+3.64) and by at most −0.03 on RSICD; UCM's high BLEU-4 (0.75 ours, 0.81
+official) reflects its template-like captions rather than a scoring artefact.
+
+### 5.2 LoRA ablation (Table 3, UCM seed 42, test CIDEr)
 - **Placement** (r=16, lr 5e-4): A 0.660 < B 1.190 < A+B 1.474 < A+B+C 1.987 <
   A+B+C+D 2.522. Cross-attention (B) is the single most useful group; text FFN
   (C) and vision blocks (D) add ~0.5 each. The ordering is unchanged at
@@ -239,7 +281,7 @@ few-shot advantage for LoRA on UCM; its benefit in our setting is memory and
 storage efficiency, not data efficiency. The linear probe degrades at 25–50%
 (0.21 CIDEr) with repetitive outputs.
 
-### 5.4 Cross-dataset transfer and light adaptation (Table 5)
+### 5.4 Cross-dataset transfer and light adaptation (Tables 5 and 5b)
 Zero-shot transfer from a model trained on another dataset drops 52–95%
 relative to the source model's in-domain CIDEr (seed-42 in-domain values:
 UCM 2.823, Sydney 1.597, RSICD 0.706; e.g., UCM→Sydney LoRA 0.276 vs 2.823,
@@ -253,8 +295,9 @@ UCM→RSICD (0.147 → 0.159 at 1 epoch, 0.141 at 3 epochs); lr 1e-4 with one
 epoch is too few steps and degrades both directions. Light adaptation is thus
 effective on the easier target domain only.
 
-### 5.5 Human evaluation and reference-free metrics (Table 6)
-Human scores (50 images × 6 candidates, 300 captions; all 300 scored, 181
+### 5.5 Human evaluation and reference-free metrics (Tables 6 and 6b–6d)
+Human scores (single rater — the author; 50 images × 6 candidates, 300
+captions, system labels hidden and order shuffled; all 300 scored, 181
 free-text notes): full FT 4.88 average (relevance 4.96 / accuracy 4.94 /
 fluency 4.74), LoRA A+B+C+D 4.74 (4.94 / 4.70 / 4.58), zero-shot 3.74
 (3.20 / 3.24 / 4.78), LoRA A+B 3.34, linear 3.30 (fluency 2.42), mismatch
@@ -297,9 +340,12 @@ duplication (0.2525 → 0.2510). CLIPScore and MRR are sensitive to mismatch
 (0.555 / 0.024) and template captions (0.631 / 0.028), but the magnitude of
 the reference-free drop is far smaller than that of CIDEr.
 
-### 5.6 Efficiency (Table 7)
+### 5.6 Efficiency (Tables 7 and 7b)
 LoRA A+B+C+D trains with 5.90M trainable parameters (2.57%), 3.09 GB peak GPU
-memory (vs 5.43 GB full FT) and a 23.6 MB checkpoint (vs 895.9 MB, 38×). On
+memory (vs 5.43 GB full FT) and a 23.6 MB adapter checkpoint (vs 895.9 MB,
+38×). The adapter file is what is stored during training; after
+`merge_and_unload` the deployed model has the full backbone size, and its
+inference latency is close to full FT (below). On
 UCM, LoRA costs 46.9 s/epoch vs 54.0 s/epoch for full FT; on RSICD 258 vs
 208 s/epoch. Inference latency (UCM, 100 images, batch 16): beam-3
 45.8 ms/image (zero-shot), 49.5 (full), 80.4 (LoRA before merging), 52.9
@@ -321,30 +367,50 @@ reference set is more dispersed (LOO-CIDEr 3.49 vs 4.63 on val).
 
 1. **LoRA is a strong but not lossless substitute for full FT in RS
    captioning.** At 2.57% parameters it reaches 72%/66%/59% of full-FT CIDEr
-   on UCM/Sydney/RSICD, with 38× smaller checkpoints and lower training memory.
-   The remaining gap is consistent with the reduced capacity of low-rank
-   updates on small, template-heavy datasets.
+   on UCM/Sydney/RSICD, with 38× smaller adapter checkpoints and lower training
+   memory. The remaining gap is consistent with the reduced capacity of
+   low-rank updates on small, template-heavy datasets.
 2. **Cross-attention adapters matter most.** Freezing the cross-attention
    (A-only) leaves LoRA far behind (0.660 vs 2.522 at lr 5e-4); the FFN and
    vision blocks contribute steadily, and rank 16 is sufficient (larger ranks
    overfit or exceed the budget).
 3. **Learning rate is the dominant hyper-parameter for LoRA**, more important
    than placement or rank: 1e-4 → 1e-3 changes UCM CIDEr from 0.67 to 2.82.
-4. **Reference-free metrics cannot replace reference-based metrics for model
-   selection here.** CLIPScore ignores fluency/repetition errors and ranks the
-   weakest UCM system first; ReconRet is sensitive to gross mismatch but
-   nearly blind to duplication. Reference-based metrics agree with human
-   content judgements (τ = 1.0 on five systems). We recommend reporting
-   reference-free metrics only as diagnostic complements, with length /
+4. **The two reference-free metrics tested here cannot replace
+   reference-based metrics for model selection.** CLIPScore ignores
+   fluency/repetition errors and ranks zero-shot — the weakest system by CIDEr
+   and human content score — first on UCM; ReconRet is sensitive to gross
+   mismatch but nearly blind to duplication. Reference-based metrics agree with
+   human content judgements (τ = 1.0 on five systems). We recommend reporting
+   CLIPScore and ReconRet only as diagnostic complements, with length /
    repetition controls.
 5. **Few-shot and transfer claims need scrutiny.** On UCM LoRA has no
    few-shot advantage; on cross-dataset transfer, light adaptation helps only
    on the easier target. Papers claiming PEFT benefits for RS captioning
    should report full-FT and zero-shot baselines under the same protocol.
+6. **Configuration selection and tokenization limit comparability.** The LoRA
+   configuration was chosen on UCM seed-42 test CIDEr (Section 3.3), and
+   absolute scores depend on the tokenization (Section 5.1); both should be
+   kept in mind when comparing our numbers with the literature.
 
 ## 7. Limitations
-- Human evaluation uses a single rater on a 50-image UCM subset; a second
-  rater or a Sydney/RSICD extension would strengthen inter-rater reliability.
+- Human evaluation uses a single rater (the author) on a 50-image UCM subset
+  with system labels hidden and order shuffled; inter-rater agreement was not
+  measured, and a second rater or a Sydney/RSICD extension would strengthen
+  reliability.
+- The LoRA placement, rank and learning rate were selected using UCM seed-42
+  test CIDEr (Table 3); the LoRA results in Table 2 therefore carry a small
+  optimistic bias, and a strict protocol would select these hyper-parameters
+  on a validation split.
+- Absolute metric values depend on tokenization and scorer version. Our
+  case-preserving, punctuation-detached normalization yields UCM full-FT CIDEr
+  3.64 versus 4.34 with the official COCO-caption PTB tokenizer (seed 42), and
+  RSICD 0.97 versus 0.94; absolute values may therefore not be directly
+  comparable to papers using a different tokenization or metric implementation.
+  Rankings and LoRA–full gaps are stable across both pipelines.
+- Only two reference-free metrics (CLIPScore and ReconRet) were tested; learned
+  metrics such as PAC-S, FLEUR, BRIDGE or CAMScore may behave differently, and
+  ReconRet requires paired test data (Section 3.4).
 - Sydney-Captions mirror has 613 images (497/58/58) versus 889 in the original
   release; results are not directly comparable to papers using the full set.
 - RSICD test references are more dispersed than validation references; we
@@ -360,17 +426,18 @@ We presented a controlled evaluation of LoRA for remote sensing image
 captioning on three public benchmarks, covering accuracy, ablations, few-shot,
 transfer, efficiency, human evaluation and reference-free metrics. LoRA with
 adapters on all decoder and vision blocks (r=16, lr 1e-3) recovers 59–72% of
-full fine-tuning CIDEr at 2.57% of the parameters and 1/38 of the
-checkpoint size, while offering no few-shot advantage on UCM. A 300-caption
-blind human evaluation and a perturbation test show that reference-free metrics
-(CLIPScore, ReconRet) miss fluency and repetition errors and can rank the
-weakest system first, so reference-based evaluation remains necessary for RS
-captioning model selection.
+full fine-tuning CIDEr at 2.57% of the parameters and 1/38 of the adapter
+checkpoint size, while offering no few-shot advantage on UCM. A single-rater
+(author) evaluation of 300 captions with hidden labels and a perturbation test
+show that the two reference-free metrics tested here (CLIPScore and ReconRet)
+miss fluency and repetition errors and can rank the weakest system first, so
+reference-based evaluation remains necessary for RS captioning model selection
+in our setting.
 
 ## Declarations
 
 ### Ethics approval and consent to participate
-Not applicable. This study did not involve human participants or personal data; the human evaluation consisted of the author rating model-generated captions on public benchmark images.
+Not applicable. The only human involvement was the author scoring model-generated captions on public benchmark images; no external participants were recruited and no personal data were collected.
 
 ### Consent for publication
 Not applicable.
@@ -467,7 +534,7 @@ Zi, X., Ni, T., Fan, X., Tao, X., Li, J., Braytee, A., & Prasad, M. (2025). Aero
 
 ## Tables
 
-Tables 1–9 are provided in `TABLES.md` (LaTeX version in `TABLES.tex`): Table 1 dataset statistics; Table 2 main results; Table 3 E3 ablations; Table 4 E4 few-shot; Table 5 E5/E5b transfer; Table 6 E6 human evaluation and perturbation; Table 7 E7 efficiency; Table 8 E8 error/style profile; Table 9 paired-bootstrap significance.
+Tables 1–9 (with sub-tables 5b, 6b–6d and 7b) are provided in `TABLES.md` (LaTeX version in `TABLES.tex`): Table 1 dataset statistics; Table 2 main results; Table 3 E3 ablations (used for configuration selection); Table 4 E4 few-shot; Table 5 / 5b E5 zero-shot transfer and E5b 1-epoch adaptation; Table 6 / 6b–6d E6 human evaluation, candidate- and system-level agreement and perturbation test; Table 7 / 7b E7 training efficiency and inference latency; Table 8 E8 error/style profile; Table 9 paired-bootstrap significance.
 
 ## Supplementary information
 
