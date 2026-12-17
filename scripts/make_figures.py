@@ -73,7 +73,9 @@ def fig_e3_rank():
     bars[2].set_color("#2b6cb0")
     bar_labels(ax, bars)
     ax.axvline(2.5, color="gray", ls="--", lw=0.8)
-    ax.text(2.55, max(vals) * 0.97, "5% param budget\n(>r16 exceeds)", fontsize=7, color="gray")
+    ax.set_ylim(0, max(vals) * 1.22)
+    ax.text(0.02, 0.96, "5% param budget\n(> r16 exceeds)", transform=ax.transAxes,
+            ha="left", va="top", fontsize=7, color="gray")
     ax.set_xlabel("LoRA rank r (alpha = 2r, lr 5e-4)")
     ax.set_ylabel("Test CIDEr (UCM, seed 42)")
     ax.set_title("Rank ablation (ABCD)")
@@ -94,6 +96,7 @@ def fig_e3_lr():
         ax.text(i, v + 0.06, "%.2f" % v, ha="center", fontsize=8)
     ax.set_xticks(range(len(lrs)))
     ax.set_xticklabels(["2e-4*", "3e-4", "5e-4", "1e-3", "1.5e-3", "2e-3"])
+    ax.set_ylim(min(vals) - 0.12, max(vals) + 0.16)
     ax.set_xlabel("Learning rate (* 2e-4 uses train_head=True)")
     ax.set_ylabel("Test CIDEr (UCM, seed 42)")
     ax.set_title("Learning-rate sweep (ABCD, r=16)")
@@ -128,10 +131,11 @@ def fig_train_curves():
     ax.set_xlabel("Epoch")
     ax.set_ylabel("Validation CIDEr (greedy)")
     ax.set_title("UCM validation curves (mean +/- sd over 3 seeds)")
-    ax.legend(fontsize=8, loc="center right", bbox_to_anchor=(1.0, 0.62))
+    ax.legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3,
+              frameon=False, handlelength=1.6, columnspacing=1.2)
     ax.grid(alpha=0.3)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_train_curves.png"))
+    fig.savefig(os.path.join(OUT, "fig_train_curves.png"), bbox_inches="tight")
     plt.close(fig)
 
 
@@ -229,10 +233,11 @@ def fig_perturb():
     ax.set_xticklabels(order)
     ax.set_ylabel("Score / base score")
     ax.set_title("Perturbation test on UCM (same predictions, controlled corruption)")
-    ax.legend(fontsize=8)
+    ax.set_ylim(0, 1.12)
+    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=3, frameon=False)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    fig.savefig(os.path.join(OUT, "fig_perturb.png"))
+    fig.savefig(os.path.join(OUT, "fig_perturb.png"), bbox_inches="tight")
     plt.close(fig)
 
 

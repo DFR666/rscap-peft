@@ -99,7 +99,7 @@ underexplored.
 (Hu et al., 2022) reduce trainable parameters by orders of magnitude. LoRA
 adds low-rank updates to selected weight matrices and has been widely adopted
 through libraries such as PEFT (Mangrulkar et al., 2022). In vision-language
-work, PixLore (Bonilla-Salvador et al., 2023) applies LoRA to BLIP-2 for rich captioning, RSAdapter
+work, PixLore (Bonilla-Salvador et al., 2023) applies LoRA to BLIP-2 (Li et al., 2023) for rich captioning, RSAdapter
 (Wang and Ghamisi, 2023) uses adapters for RS visual question answering, and AeroLite (Zi et al., 2025)
 combines 1-3B LLMs with two-stage LoRA for aerial captioning. However, the
 effect of *where* adapters are placed (self-attention, cross-attention, FFN,
@@ -407,6 +407,8 @@ Jiang, M., Wang, Q., Zhang, J., Wang, J., Ge, L., & Lin, H. (2019). TIGEr: Text-
 Lee, Y., Park, I., & Kang, M. (2024). FLEUR: An explainable reference-free evaluation metric for image captioning using a large multimodal model. *arXiv preprint arXiv:2406.06004*.
 
 Li, J., Li, D., Xiong, C., & Hoi, S. (2022). BLIP: Bootstrapping language-image pre-training for unified vision-language understanding and generation. In *International Conference on Machine Learning (ICML)*.
+
+Li, J., Li, D., Savarese, S., & Hoi, S. (2023). BLIP-2: Bootstrapping language-image pre-training with frozen image encoders and large language models. In *International Conference on Machine Learning (ICML)*.
 
 Li, K., Jiang, Z., Cao, X., Wang, J., Xiao, Y., Meng, D., & Wang, Z. (2025). DescribeEarth: Describe anything for remote sensing images. *arXiv preprint arXiv:2509.25654*.
 
